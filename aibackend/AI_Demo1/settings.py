@@ -38,6 +38,8 @@ INSTALLED_APPS = [
     "rest_framework",
     "corsheaders",
     "apps.ai_auth",
+    "apps.absent",
+    'apps.inform',
 ]
 
 MIDDLEWARE = [
@@ -131,7 +133,10 @@ AUTH_USER_MODEL = "ai_auth.AIUser"
 
 # 中间件校验
 REST_FRAMEWORK = {
-    "DEFAULT_AUTHENTICATION_CLASSES": [
-        "apps.ai_auth.authentications.UserTokenAuthentication",
-    ]
+    "DEFAULT_AUTHENTICATION_CLASSES": ["apps.ai_auth.authentications.UserTokenAuthentication"],
+    'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.PageNumberPagination',
+    'PAGE_SIZE': 10,
+
 }
+# APPEND_SLASH = False
+

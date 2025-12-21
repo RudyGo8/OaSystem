@@ -4,7 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="c3a76da4-ca79-4836-8ca5-b6ac745dc6b7" name="更改" comment="" />
+    <list default="true" id="c3a76da4-ca79-4836-8ca5-b6ac745dc6b7" name="更改" comment="add inform" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -31,33 +31,35 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Django 服务器.AI_Demo.executor&quot;: &quot;Debug&quot;,
-    &quot;Django 服务器.AI_Demo1.executor&quot;: &quot;Run&quot;,
-    &quot;Python.initdepartments.executor&quot;: &quot;Run&quot;,
-    &quot;RunOnceActivity.OpenDjangoStructureViewOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;com.jetbrains.python.configuration.PyActiveSdkModuleConfigurable&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Django 服务器.AI_Demo.executor": "Debug",
+    "Django 服务器.AI_Demo1.executor": "Run",
+    "Python.initdepartments.executor": "Debug",
+    "RunOnceActivity.OpenDjangoStructureViewOnStart": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "last_opened_file_path": "F:/测试开发/AI_Demo1/aibackend",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "com.jetbrains.python.configuration.PyActiveSdkModuleConfigurable",
+    "vue.rearranger.settings.migration": "true"
   },
-  &quot;keyToStringList&quot;: {
-    &quot;DatabaseDriversLRU&quot;: [
-      &quot;mysql&quot;
+  "keyToStringList": {
+    "DatabaseDriversLRU": [
+      "mysql"
     ]
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="F:\测试开发\AI_Demo1\aibackend\apps" />
       <recent name="F:\Python_all\AI_Demo1\apps" />
     </key>
   </component>
-  <component name="RunManager" selected="Python.initdepartments">
+  <component name="RunManager" selected="Django 服务器.AI_Demo1">
     <configuration name="initdepartments" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
       <module name="AI_Demo1" />
       <option name="ENV_FILES" value="" />
@@ -90,7 +92,8 @@
         <env name="PYTHONUNBUFFERED" value="1" />
       </envs>
       <option name="SDK_HOME" value="" />
-      <option name="WORKING_DIRECTORY" value="" />
+      <option name="SDK_NAME" value="Python 3.11 (aibackend)" />
+      <option name="WORKING_DIRECTORY" value="F:\测试开发\AI_Demo1\aibackend" />
       <option name="IS_MODULE_SDK" value="false" />
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
@@ -105,6 +108,10 @@
       <option name="customRunCommand" value="" />
       <method v="2" />
     </configuration>
+    <list>
+      <item itemvalue="Django 服务器.AI_Demo1" />
+      <item itemvalue="Python.initdepartments" />
+    </list>
     <recent_temporary>
       <list>
         <item itemvalue="Python.initdepartments" />
@@ -142,14 +149,38 @@
       <workItem from="1763614255129" duration="3448000" />
       <workItem from="1763736928456" duration="1409000" />
       <workItem from="1763779346841" duration="11074000" />
-      <workItem from="1763873178359" duration="12990000" />
+      <workItem from="1763873178359" duration="13677000" />
+      <workItem from="1763967529718" duration="822000" />
+      <workItem from="1765016753228" duration="29130000" />
+      <workItem from="1765117166016" duration="1184000" />
+      <workItem from="1765188681671" duration="1210000" />
+      <workItem from="1765260114008" duration="4463000" />
+      <workItem from="1765361916121" duration="1603000" />
+      <workItem from="1765521095476" duration="6402000" />
+      <workItem from="1765722109693" duration="670000" />
+      <workItem from="1765764926666" duration="17883000" />
+      <workItem from="1766282818793" duration="11098000" />
     </task>
+    <task id="LOCAL-00001" summary="add inform">
+      <option name="closed" value="true" />
+      <created>1766283972672</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1766283972672</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="add inform" />
+    <option name="LAST_COMMIT_MESSAGE" value="add inform" />
+  </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
+    <SUITE FILE_PATH="coverage/aibackend$initdepartments.coverage" NAME="initdepartments 覆盖结果" MODIFIED="1765887318252" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/apps/ai_auth/management/commands" />
     <SUITE FILE_PATH="coverage/AI_Demo1$initdepartments.coverage" NAME="initdepartments 覆盖结果" MODIFIED="1763798115628" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/apps/ai_auth/management/commands" />
   </component>
 </project>

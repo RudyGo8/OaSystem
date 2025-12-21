@@ -1,7 +1,7 @@
 # AI_Test_Platform
 
 #### Description
-结合大模型的自动化测试平台
+结合大模型的OA系统
 
 #### Software Architecture
 Software architecture description
