@@ -3,6 +3,9 @@ import login from '@/views/login/login.vue'
 import frame from '@/views/main/frame.vue'
 import myabsent from '@/views/absent/my.vue'
 import subabsent from '@/views/absent/sub.vue'
+import inform_detail from '@/views/inform/detail.vue'
+import publish from '@/views/inform/publish.vue'
+import inform_list from '@/views/inform/list.vue'
 import { useAuthStore} from '@/stores/auth'
 
 const router = createRouter({
@@ -14,7 +17,10 @@ const router = createRouter({
       component: frame,
       children: [
         {path: 'absent/my', name: 'myabsent', component: myabsent},
-        {path: 'absent/sub', name: 'subabsent', component: subabsent}
+        {path: 'absent/sub', name: 'subabsent', component: subabsent},
+        {path: 'inform/publist', name: 'inform_publish', component: publish},
+        {path: 'inform/detail', name: 'inform_detail', component: inform_detail},
+        {path: 'inform/list', name: 'inform_list', component: inform_list},
       ],
     },
   {

@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     "apps.ai_auth",
     "apps.absent",
     'apps.inform',
+    'apps.staff',
 ]
 
 MIDDLEWARE = [
