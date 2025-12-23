@@ -17,7 +17,7 @@ let inform = reactive({
   content: "",
   create_time: "",
   author: {
-    username: "",
+    realname: "",
     department: {
       name: "",
     },
@@ -31,10 +31,21 @@ onMounted(async () => {
     let data = await informHttp.getInformDetail(pk);
     console.log(data);
     Object.assign(inform, data);
+    
+    // 发送请求, 用于阅读通知
+    try {
+      await informHttp.readInform(pk);
+      console.log('阅读记录已保存');
+    } catch (readError) {
+      console.error('保存阅读记录失败:', readError);
+    }
+
   } catch (detail) {
     ElMessage.error(detail);
   }
 });
+
+
 </script>
 
 <template>
@@ -53,7 +64,7 @@ onMounted(async () => {
             <div v-html="inform.content" class="content"></div>
       </template>
       <template #footer>
-        阅读量: 100
+        阅读量：{{inform.read_count}}
       </template>
     </el-card>
   </Main>

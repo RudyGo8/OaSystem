@@ -61,7 +61,14 @@ onMounted(async () => {
       <el-table :data="informs" style="width: 100%">
         <el-table-column label="标题">
           <template #default="scope">
-            <RouterLink :to="{ name: 'inform_detail', params: { pk: scope.row.id } }">{{ scope.row.title }}</RouterLink>
+            <el-badge v-if="scope.row.inform_reads.length == 0" is-dot class="item">
+              <RouterLink :to="{ name: 'inform_detail', params: { pk: scope.row.id } }">
+                {{ scope.row.title }}
+              </RouterLink>
+             </el-badge> 
+             <RouterLink v-else :to="{ name: 'inform_detail', params: { pk: scope.row.id } }">
+                {{ scope.row.title }}
+              </RouterLink>
           </template>
         </el-table-column>
         <el-table-column label="发起者">
@@ -98,5 +105,9 @@ onMounted(async () => {
 <style scoped>
 .el-tag{
   margin-right: 5px;
+}
+.el-badge{
+  margin-right: 4px;
+  margin-top: 4px;
 }
 </style>
