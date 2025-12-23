@@ -19,7 +19,7 @@ const router = createRouter({
         {path: 'absent/my', name: 'myabsent', component: myabsent},
         {path: 'absent/sub', name: 'subabsent', component: subabsent},
         {path: 'inform/publist', name: 'inform_publish', component: publish},
-        {path: 'inform/detail', name: 'inform_detail', component: inform_detail},
+        {path: 'inform/detail/:pk', name: 'inform_detail', component: inform_detail},
         {path: 'inform/list', name: 'inform_list', component: inform_list},
       ],
     },
