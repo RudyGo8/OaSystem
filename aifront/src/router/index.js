@@ -7,6 +7,8 @@ import inform_detail from '@/views/inform/detail.vue'
 import publish from '@/views/inform/publish.vue'
 import inform_list from '@/views/inform/list.vue'
 import { useAuthStore} from '@/stores/auth'
+import staff_add from '@/views/staff/add.vue'
+import staff_list from '@/views/staff/list.vue'
 
 const router = createRouter({
   history: createWebHashHistory(import.meta.env.BASE_URL),
@@ -21,6 +23,9 @@ const router = createRouter({
         {path: 'inform/publist', name: 'inform_publish', component: publish},
         {path: 'inform/detail/:pk', name: 'inform_detail', component: inform_detail},
         {path: 'inform/list', name: 'inform_list', component: inform_list},
+        {path: 'staff/add', name: 'staff_add', component: staff_add},
+        {path: 'staff/list', name: 'staff_list', component: staff_list},
+
       ],
     },
   {
