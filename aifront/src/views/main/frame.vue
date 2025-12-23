@@ -134,11 +134,11 @@ const onSubmit = () => {
             <el-icon><Avatar /></el-icon>
             <span>员工管理</span>
           </template>
-          <el-menu-item index="4-1">
+          <el-menu-item index="4-1" :route="{name:'staff_add'}">
             <el-icon><CirclePlus /></el-icon>
-            <span>新增通知</span>
+            <span>新增员工</span>
           </el-menu-item>
-          <el-menu-item index="4-2">
+          <el-menu-item index="4-2" :route="{name:'staff_list'}">
             <el-icon><List /></el-icon>
             <span>员工列表</span>
           </el-menu-item>
