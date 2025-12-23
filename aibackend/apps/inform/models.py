@@ -18,7 +18,7 @@ class Inform(models.Model):
 
 
 class InformRead(models.Model):
-    inform = models.ForeignKey(Inform, on_delete=models.CASCADE, related_name='informs', related_query_name='informs')
+    inform = models.ForeignKey(Inform, on_delete=models.CASCADE, related_name='inform_reads', related_query_name='inform_reads')
     user = models.ForeignKey('ai_auth.AIUser', on_delete=models.CASCADE, related_name='reads', related_query_name='reads')
     read_time = models.DateTimeField(auto_now_add=True)
 

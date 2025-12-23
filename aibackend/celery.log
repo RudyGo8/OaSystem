@@ -1,0 +1,58 @@
+2025-12-23 19:26:37,802 - celery.worker.consumer.connection - INFO - Connected to redis://127.0.0.1:6379/1
+2025-12-23 19:26:37,804 - celery.worker.consumer.mingle - INFO - mingle: searching for neighbors
+2025-12-23 19:26:38,837 - celery.worker.consumer.mingle - INFO - mingle: all alone
+2025-12-23 19:26:38,842 - celery.apps.worker - INFO - celery@Ryder ready.
+2025-12-23 19:26:38,844 - celery.worker.pidbox - INFO - pidbox: Connected to redis://127.0.0.1:6379/1.
+2025-12-23 19:29:38,421 - celery.worker.strategy - INFO - Task AI_Demo1.celery.debug_task[286ee430-93d7-40a1-a909-2696299139ac] received
+2025-12-23 19:29:38,421 - celery.redirected - WARNING - Request: <Context: {'lang': 'py', 'task': 'AI_Demo1.celery.debug_task', 'id': '286ee430-93d7-40a1-a909-2696299139ac', 'shadow': None, 'eta': None, 'expires': None, 'group': None, 'group_index': None, 'retries': 0, 'timelimit': [None, None], 'root_id': '286ee430-93d7-40a1-a909-2696299139ac', 'parent_id': None, 'argsrepr': '()', 'kwargsrepr': '{}', 'origin': 'gen34460@Ryder', 'ignore_result': True, 'replaced_task_nesting': 0, 'stamped_headers': None, 'stamps': {}, 'properties': {'correlation_id': '286ee430-93d7-40a1-a909-2696299139ac', 'reply_to': '72e1714c-f575-3600-9968-8f6c6c48245e', 'delivery_mode': 2, 'delivery_info': {'exchange': '', 'routing_key': 'celery'}, 'priority': 0, 'body_encoding': 'base64', 'delivery_tag': 'b70ff3e6-2752-4f8c-85b8-6d7fbd97cb01'}, 'reply_to': '72e1714c-f575-3600-9968-8f6c6c48245e', 'correlation_id': '286ee430-93d7-40a1-a909-2696299139ac', 'hostname': 'celery@Ryder', 'delivery_info': {'exchange': '', 'routing_key': 'celery', 'priority': 0, 'redelivered': False}, 'args': [], 'kwargs': {}, 'is_eager': False, 'callbacks': None, 'errbacks': None, 'chain': None, 'chord': None, 'called_directly': False, 'headers': None, '_protected': 1}>
+2025-12-23 19:29:38,425 - celery.app.trace - INFO - Task AI_Demo1.celery.debug_task[286ee430-93d7-40a1-a909-2696299139ac] succeeded in 0.0s: None
+2025-12-23 19:30:35,122 - celery.worker.strategy - INFO - Task AI_Demo1.celery.debug_task[fb827b6a-5788-4546-9ee6-674cefa5b176] received
+2025-12-23 19:30:35,123 - celery.redirected - WARNING - Request: <Context: {'lang': 'py', 'task': 'AI_Demo1.celery.debug_task', 'id': 'fb827b6a-5788-4546-9ee6-674cefa5b176', 'shadow': None, 'eta': None, 'expires': None, 'group': None, 'group_index': None, 'retries': 0, 'timelimit': [None, None], 'root_id': 'fb827b6a-5788-4546-9ee6-674cefa5b176', 'parent_id': None, 'argsrepr': '()', 'kwargsrepr': '{}', 'origin': 'gen35652@Ryder', 'ignore_result': True, 'replaced_task_nesting': 0, 'stamped_headers': None, 'stamps': {}, 'properties': {'correlation_id': 'fb827b6a-5788-4546-9ee6-674cefa5b176', 'reply_to': '93e441d2-e6f5-3b1d-bb6e-a1af3a9d6aed', 'delivery_mode': 2, 'delivery_info': {'exchange': '', 'routing_key': 'celery'}, 'priority': 0, 'body_encoding': 'base64', 'delivery_tag': 'df3a0d6b-bcd9-40c3-946b-386d04533ffe'}, 'reply_to': '93e441d2-e6f5-3b1d-bb6e-a1af3a9d6aed', 'correlation_id': 'fb827b6a-5788-4546-9ee6-674cefa5b176', 'hostname': 'celery@Ryder', 'delivery_info': {'exchange': '', 'routing_key': 'celery', 'priority': 0, 'redelivered': False}, 'args': [], 'kwargs': {}, 'is_eager': False, 'callbacks': None, 'errbacks': None, 'chain': None, 'chord': None, 'called_directly': False, 'headers': None, '_protected': 1}>
+2025-12-23 19:30:35,127 - celery.app.trace - INFO - Task AI_Demo1.celery.debug_task[fb827b6a-5788-4546-9ee6-674cefa5b176] succeeded in 0.0s: None
+2025-12-23 19:30:48,443 - celery.worker.strategy - INFO - Task AI_Demo1.celery.debug_task[c5f846c6-9830-4ca2-b838-9182171c3e6d] received
+2025-12-23 19:30:48,444 - celery.redirected - WARNING - Request: <Context: {'lang': 'py', 'task': 'AI_Demo1.celery.debug_task', 'id': 'c5f846c6-9830-4ca2-b838-9182171c3e6d', 'shadow': None, 'eta': None, 'expires': None, 'group': None, 'group_index': None, 'retries': 0, 'timelimit': [None, None], 'root_id': 'c5f846c6-9830-4ca2-b838-9182171c3e6d', 'parent_id': None, 'argsrepr': '()', 'kwargsrepr': '{}', 'origin': 'gen33856@Ryder', 'ignore_result': True, 'replaced_task_nesting': 0, 'stamped_headers': None, 'stamps': {}, 'properties': {'correlation_id': 'c5f846c6-9830-4ca2-b838-9182171c3e6d', 'reply_to': '9811026d-f33f-3ec4-9eb4-6199fb3dce0c', 'delivery_mode': 2, 'delivery_info': {'exchange': '', 'routing_key': 'celery'}, 'priority': 0, 'body_encoding': 'base64', 'delivery_tag': 'ab7710b5-9dc6-4dd4-9aaf-4152f289fd88'}, 'reply_to': '9811026d-f33f-3ec4-9eb4-6199fb3dce0c', 'correlation_id': 'c5f846c6-9830-4ca2-b838-9182171c3e6d', 'hostname': 'celery@Ryder', 'delivery_info': {'exchange': '', 'routing_key': 'celery', 'priority': 0, 'redelivered': False}, 'args': [], 'kwargs': {}, 'is_eager': False, 'callbacks': None, 'errbacks': None, 'chain': None, 'chord': None, 'called_directly': False, 'headers': None, '_protected': 1}>
+2025-12-23 19:30:48,448 - celery.app.trace - INFO - Task AI_Demo1.celery.debug_task[c5f846c6-9830-4ca2-b838-9182171c3e6d] succeeded in 0.014999999999417923s: None
+2025-12-23 19:31:18,100 - celery.worker.consumer.connection - INFO - Connected to redis://127.0.0.1:6379/1
+2025-12-23 19:31:18,102 - celery.worker.consumer.mingle - INFO - mingle: searching for neighbors
+2025-12-23 19:31:19,110 - celery.worker.consumer.mingle - INFO - mingle: all alone
+2025-12-23 19:31:19,117 - celery.apps.worker - INFO - celery@Ryder ready.
+2025-12-23 19:31:19,118 - celery.worker.pidbox - INFO - pidbox: Connected to redis://127.0.0.1:6379/1.
+2025-12-23 19:31:29,154 - celery.worker.strategy - INFO - Task AI_Demo1.celery.debug_task[db41407f-2cfa-4f1d-84c1-45cf75ce5aa1] received
+2025-12-23 19:31:29,154 - celery.redirected - WARNING - i want win!
+2025-12-23 19:31:29,158 - celery.app.trace - INFO - Task AI_Demo1.celery.debug_task[db41407f-2cfa-4f1d-84c1-45cf75ce5aa1] succeeded in 0.0s: None
+2025-12-23 19:45:44,879 - celery.worker.strategy - INFO - Task AI_Demo1.celery.debug_task[9c9beb46-704c-471c-be22-a421f7793f4d] received
+2025-12-23 19:45:44,880 - celery.redirected - WARNING - i want win!
+2025-12-23 19:45:44,883 - celery.app.trace - INFO - Task AI_Demo1.celery.debug_task[9c9beb46-704c-471c-be22-a421f7793f4d] succeeded in 0.0s: None
+2025-12-23 19:47:42,736 - celery.worker.strategy - INFO - Task AI_Demo1.celery.debug_task[b6db136d-dba9-4211-9109-4757e32b7dd4] received
+2025-12-23 19:47:42,737 - celery.redirected - WARNING - i want win!
+2025-12-23 19:47:42,741 - celery.app.trace - INFO - Task AI_Demo1.celery.debug_task[b6db136d-dba9-4211-9109-4757e32b7dd4] succeeded in 0.0s: None
+2025-12-23 19:48:06,348 - celery.worker.consumer.consumer - ERROR - Received unregistered task of type 'send_mail_task'.
+The message has been ignored and discarded.
+
+Did you remember to import the module containing this task?
+Or maybe you're using relative imports?
+
+Please see
+https://docs.celeryq.dev/en/latest/internals/protocol.html
+for more information.
+
+The full contents of the message body was:
+b'[["xiaochao.it@qq.com", "\\u3010\\u667a\\u80fdOA\\u52a9\\u624b\\u3011\\u8d26\\u6237\\u6fc0\\u6d3b", "\\u8bf7\\u70b9\\u51fb\\u4ee5\\u4e0b\\u94fe\\u63a5\\u6fc0\\u6d3b\\u8d26\\u53f7\\uff1ahttp://127.0.0.1:8000/staff/staff?token=Ds8SF6/L4bZG3B21wkOA9xDhp9hbxpvEW8PjbnSjHae+uy00EE5q0J2O1o/AyC6b"], {}, {"callbacks": null, "errbacks": null, "chain": null, "chord": null}]' (343b)
+
+The full contents of the message headers:
+{'lang': 'py', 'task': 'send_mail_task', 'id': '8b2b475d-4d5b-4ecd-8f9f-781061d731c3', 'shadow': None, 'eta': None, 'expires': None, 'group': None, 'group_index': None, 'retries': 0, 'timelimit': [None, None], 'root_id': '8b2b475d-4d5b-4ecd-8f9f-781061d731c3', 'parent_id': None, 'argsrepr': "('xiaochao.it@qq.com', '【智能OA助手】账户激活', '请点击以下链接激活账号：http://127.0.0.1:8000/staff/staff?token=Ds8SF6/L4bZG3B21wkOA9xDhp9hbxpvEW8PjbnSjHae+uy00EE5q0J2O1o/AyC6b')", 'kwargsrepr': '{}', 'origin': 'gen30372@Ryder', 'ignore_result': False, 'replaced_task_nesting': 0, 'stamped_headers': None, 'stamps': {}}
+
+The delivery info for this task is:
+{'exchange': '', 'routing_key': 'celery'}
+Traceback (most recent call last):
+  File "F:\测试开发\AI_Demo1\aibackend\.venv\Lib\site-packages\celery\worker\consumer\consumer.py", line 670, in on_task_received
+    strategy = strategies[type_]
+               ~~~~~~~~~~^^^^^^^
+KeyError: 'send_mail_task'
+2025-12-23 19:52:59,987 - celery.worker.consumer.connection - INFO - Connected to redis://127.0.0.1:6379/1
+2025-12-23 19:52:59,988 - celery.worker.consumer.mingle - INFO - mingle: searching for neighbors
+2025-12-23 19:53:01,008 - celery.worker.consumer.mingle - INFO - mingle: all alone
+2025-12-23 19:53:01,013 - celery.worker.pidbox - INFO - pidbox: Connected to redis://127.0.0.1:6379/1.
+2025-12-23 19:53:01,019 - celery.apps.worker - INFO - celery@Ryder ready.
+2025-12-23 19:53:17,098 - celery.worker.strategy - INFO - Task send_mail_task[d849daed-ef1f-4b33-bad9-9d6c0b906a8c] received
+2025-12-23 19:53:18,412 - celery.app.trace - INFO - Task send_mail_task[d849daed-ef1f-4b33-bad9-9d6c0b906a8c] succeeded in 1.312000000005355s: None

@@ -10,6 +10,6 @@ from . import views
 app_name = 'apps.ai_auth'
 
 urlpatterns = [
-    path('login/', views.LoginView.as_view(), name='login'),
-    path('resetpwd/', views.ResetPwdView.as_view(), name='resetpwd')
+    path('login', views.LoginView.as_view(), name='login'),
+    path('resetpwd', views.ResetPwdView.as_view(), name='resetpwd')
 ]

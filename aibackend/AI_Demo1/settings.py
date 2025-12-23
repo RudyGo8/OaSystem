@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     "apps.absent",
     'apps.inform',
     'apps.staff',
+    'apps.image',
 ]
 
 MIDDLEWARE = [
@@ -122,6 +123,9 @@ USE_TZ = False
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
 STATIC_URL = "static/"
+MEDIA_ROOT = BASE_DIR / 'media'
+# http:127.0.0.1:8000/media/abc.png
+MEDIA_URL = "/media/"
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
@@ -134,10 +138,26 @@ AUTH_USER_MODEL = "ai_auth.AIUser"
 
 # 中间件校验
 REST_FRAMEWORK = {
-    "DEFAULT_AUTHENTICATION_CLASSES": ["apps.ai_auth.authentications.UserTokenAuthentication"],
+    "DEFAULT_AUTHENTICATION_CLASSES": ["apps.ai_auth.authentications.JWTAuthentication"],
     'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.PageNumberPagination',
     'PAGE_SIZE': 10,
 
 }
-# APPEND_SLASH = False
+APPEND_SLASH = False
+
+# 发送邮件相关配置
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_USE_TLS = True
+EMAIL_HOST = 'smtp.qq.com'
+EMAIL_PORT = 587
+EMAIL_HOST_USER = '1579101153@qq.com'
+EMAIL_HOST_PASSWORD = 'tbkkidzvpuqzjgeg'
+DEFAULT_FROM_EMAIL = '1579101153@qq.com'
+
+
+# CELERY相关配置
+# 中间人的配置
+CELERY_BROKER_URL = 'redis://127.0.0.1:6379/1'
+# 指定结果的接受地址
+CELERY_RESULT_BACKEND = 'redis://127.0.0.1:6379/2'
 

@@ -9,10 +9,17 @@ from apps.ai_auth.serializers import UserSerializer, DepartmentSerializer
 from apps.ai_auth.models import AIDepartment
 
 
+class InformReadSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = InformRead
+        fields = "__all__"
+
+
 class InformSerializer(serializers.ModelSerializer):
     author = UserSerializer(read_only=True)
     departments = DepartmentSerializer(many=True, read_only=True)
     department_ids = serializers.ListField(write_only=True)
+    inform_reads = InformReadSerializer(many=True, read_only=True)
 
     class Meta:
         model = Inform
@@ -33,3 +40,7 @@ class InformSerializer(serializers.ModelSerializer):
             inform.departments.set(departments)
             inform.save()
         return inform
+
+
+class ReadInformSerializer(serializers.Serializer):
+    inform_id = serializers.IntegerField(error_messages={'required': '请传入inform_id！'})

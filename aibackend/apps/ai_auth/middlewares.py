@@ -22,12 +22,12 @@ class LoginCheckMiddleware(MiddlewareMixin):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.white_list = ['/auth/login/', '/auth/register/']
+        self.white_list = ['/auth/login']
 
     def process_view(self, request, view_func, view_args, view_kwargs):
         # 1.如果返回None，则继续执行视图函数
         # 2.如果返回一个HttpResponse对象，那么将不会执行视图以及后面的中间件代码
-        if request.path in self.white_list:
+        if request.path in self.white_list or request.path.startswith(settings.MEDIA_URL):
             request.user = AnonymousUser()
             request.auth = None
             return None
@@ -65,4 +65,4 @@ class LoginCheckMiddleware(MiddlewareMixin):
                 return JsonResponse(data={"detail": msg}, status=HTTP_401_UNAUTHORIZED)
         except Exception as e:
             print(e)
-            return JsonResponse(data={"detail": "请先登录1！"}, status=HTTP_401_UNAUTHORIZED)
+            return JsonResponse(data={"detail": "请先登录！"}, status=HTTP_401_UNAUTHORIZED)
