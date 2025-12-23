@@ -10,7 +10,7 @@ const getResponder = () => {
 }
 
 const applyabsent = (data) => {
-  const path = "/absent/absent/"
+  const path = "/absent/absent"
   return http.post(path,data)
 }
 
@@ -25,7 +25,7 @@ const getSubAbsents = (page=1) => {
 }
 
 const handleSubAbsent = (absent_id, status, response_content) => {
-  const path = "/absent/absent/" + absent_id + "/"
+  const path = "/absent/absent/" + absent_id
   return http.put(path,{status, response_content})
 }
 export default {
