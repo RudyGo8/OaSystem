@@ -11,7 +11,7 @@ from rest_framework.views import APIView
 
 from AI_Demo1 import settings
 from apps.ai_auth.models import AIDepartment, UserStatusChoices
-from apps.ai_auth.serializers import UserSerializer
+from apps.ai_auth.serializers import UserSerializer, DepartmentSerializer
 from .serializers import AddStaffSerializer, ActiveStaffSerializer
 from apps.ai_auth.models import AIUser
 from django.core.mail import send_mail
@@ -23,6 +23,8 @@ from django.http.response import JsonResponse
 from urllib import parse
 from rest_framework import exceptions
 from .pagination import StaffListPagination
+from rest_framework import viewsets
+from rest_framework import mixins
 
 AIUser = get_user_model()
 
@@ -31,7 +33,7 @@ aes = aeser.AESCipher(settings.SECRET_KEY)
 
 class DepartmentListView(ListAPIView):
     queryset = AIDepartment.objects.all()
-    serializer_class = UserSerializer
+    serializer_class = DepartmentSerializer
 
 
 # 激活用户
@@ -70,7 +72,12 @@ class ActiveStaffView(View):
             return JsonResponse({'code': 400, 'message': 'token错误！'})
 
 
-class StaffView(generics.ListCreateAPIView):
+class StaffViewSet(
+    viewsets.GenericViewSet,
+    mixins.CreateModelMixin,
+    mixins.ListModelMixin,
+    mixins.UpdateModelMixin
+):
     '''
     返回员工列表逻辑：
     1、如果是董事会的，那么返回所有员工
@@ -80,8 +87,12 @@ class StaffView(generics.ListCreateAPIView):
     queryset = AIUser.objects.all()
     pagination_class = StaffListPagination
 
+    def update(self, request, *args, **kwargs):
+        kwargs['partial'] = True
+        return super().update(request, *args, **kwargs)
+
     def get_serializer_class(self):
-        if self.request.method == 'GET':
+        if self.request.method in ['GET', 'PUT']:
             return UserSerializer
         else:
             return AddStaffSerializer
@@ -90,11 +101,11 @@ class StaffView(generics.ListCreateAPIView):
         queryset = self.queryset
         user = self.request.user
         if user.department.name != '董事会':
-            if user.id != user.department.leader.id:
-                print(user.department.leader.id)
+            if user.uid != user.department.leader.uid:
+                print(user.department.leader.uid)
                 raise exceptions.PermissionDenied
             else:
-                queryset = queryset.filter(department_id=user.department.id)
+                queryset = queryset.filter(department_id=user.department.uid)
         return queryset.all()
 
     def create(self, request, *args, **kwargs):

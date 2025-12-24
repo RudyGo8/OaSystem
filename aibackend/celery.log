@@ -87,3 +87,5 @@ Trying again in 12.00 seconds... (6/100)
 2025-12-24 12:19:59,856 - celery.app.trace - INFO - Task send_mail_task[15be46ba-812b-489d-9848-f235e42de92b] succeeded in 1.3130000000001019s: None
 2025-12-24 13:13:35,058 - celery.worker.strategy - INFO - Task send_mail_task[815a2a68-57df-4f9d-9693-7428a5690274] received
 2025-12-24 13:13:36,370 - celery.app.trace - INFO - Task send_mail_task[815a2a68-57df-4f9d-9693-7428a5690274] succeeded in 1.3119999999998981s: None
+2025-12-24 17:28:10,328 - celery.worker.strategy - INFO - Task send_mail_task[338e48fe-734b-45d3-80df-2a9e71e0b4c9] received
+2025-12-24 17:28:11,718 - celery.app.trace - INFO - Task send_mail_task[338e48fe-734b-45d3-80df-2a9e71e0b4c9] succeeded in 1.3909999999996217s: None

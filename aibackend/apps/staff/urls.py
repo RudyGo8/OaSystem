@@ -5,11 +5,14 @@
 '''
 from django.urls import path
 from . import views
+from rest_framework.routers import DefaultRouter
 
+router = DefaultRouter(trailing_slash=False)
+router.register("staff", views.StaffViewSet, basename="staff")
 app_name = 'staff'
 urlpatterns = [
     path('departments', views.DepartmentListView.as_view(), name='departments'),
-    path('staff', views.StaffView.as_view(), name='staff_view'),
+    # path('staff', views.StaffView.as_view(), name='staff_view'),
     path('active', views.ActiveStaffView.as_view(), name='staff_active'),
     path('test/celery', views.TestCeleryView.as_view(), name='test_celery'),
-]
+] + router.urls

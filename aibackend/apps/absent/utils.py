@@ -14,7 +14,7 @@ def get_response(request):
     如果是董事会的leader，则直接通过
     '''
     user = request.user
-    if user.department.leader.id == user.id:
+    if user.department.leader.uid == user.uid:
         if user.department.name == '董事会':
             responder = None
         else:

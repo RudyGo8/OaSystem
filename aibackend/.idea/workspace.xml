@@ -6,8 +6,27 @@
   <component name="ChangeListManager">
     <list default="true" id="c3a76da4-ca79-4836-8ca5-b6ac745dc6b7" name="更改" comment="finish add staff">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/absent/migrations/0001_initial.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/absent/migrations/0002_alter_absent_response_content.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/absent/migrations/0003_alter_absent_responder.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/absent/migrations/0004_alter_absent_end_time_alter_absent_start_time.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/absent/migrations/0005_alter_absent_options.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/absent/utils.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/absent/utils.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/ai_auth/management/commands/inituser.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/ai_auth/management/commands/inituser.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/ai_auth/middlewares.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/ai_auth/middlewares.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/ai_auth/migrations/0001_initial.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/ai_auth/migrations/0002_aidepartment_aiuser_department.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/ai_auth/migrations/0003_aiuser_status.py" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/apps/ai_auth/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/ai_auth/models.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/inform/migrations/0001_initial.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/inform/migrations/0002_alter_informread_inform.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/inform/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/inform/views.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/staff/serializers.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/staff/serializers.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/apps/staff/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/staff/urls.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/apps/staff/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/staff/views.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/celery.log" beforeDir="false" afterPath="$PROJECT_DIR$/celery.log" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../aifront/src/api/staffHttp.js" beforeDir="false" afterPath="$PROJECT_DIR$/../aifront/src/api/staffHttp.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../aifront/src/views/staff/list.vue" beforeDir="false" afterPath="$PROJECT_DIR$/../aifront/src/views/staff/list.vue" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -171,7 +190,7 @@
       <workItem from="1766363810831" duration="1294000" />
       <workItem from="1766384821092" duration="12423000" />
       <workItem from="1766457197836" duration="23673000" />
-      <workItem from="1766542929983" duration="13553000" />
+      <workItem from="1766542929983" duration="18797000" />
     </task>
     <task id="LOCAL-00001" summary="add inform">
       <option name="closed" value="true" />
@@ -282,18 +301,6 @@
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
-      <breakpoints>
-        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/apps/staff/views.py</url>
-          <line>91</line>
-          <option name="timeStamp" value="5" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/apps/staff/views.py</url>
-          <line>97</line>
-          <option name="timeStamp" value="6" />
-        </line-breakpoint>
-      </breakpoints>
       <default-breakpoints>
         <breakpoint type="python-exception">
           <properties notifyOnTerminate="true" exception="BaseException">

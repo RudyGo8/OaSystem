@@ -19,21 +19,21 @@ class Command(BaseCommand):
         finance = AIDepartment.objects.get(name="财务部")
         human_res = AIDepartment.objects.get(name="人力部")
 
-        test01 = AIUser.objects.create_superuser(realname="测试1号", email="01xxx@qq.com", password="123456",
+        test01 = AIUser.objects.create_superuser(realname="董事1号", email="boarder1@qq.com", password="123456",
                                                  department=boarder)
-        test02 = AIUser.objects.create_superuser(realname="测试2号", email="02xxx@qq.com", password="123456",
+        test02 = AIUser.objects.create_superuser(realname="董事2号", email="boarder2@qq.com", password="123456",
                                                  department=boarder)
-        test03 = AIUser.objects.create_user(realname="测试3号", email="03xxx@qq.com", password="123456",
+        test03 = AIUser.objects.create_user(realname="研发1号", email="developer1@qq.com", password="123456",
                                             department=developer)
-        test04 = AIUser.objects.create_user(realname="测试4号", email="04xxx@qq.com", password="123456",
+        test04 = AIUser.objects.create_user(realname="产品1号", email="product1@qq.com", password="123456",
                                             department=product)
-        test05 = AIUser.objects.create_user(realname="测试5号", email="05xxx@qq.com", password="123456",
+        test05 = AIUser.objects.create_user(realname="运营1号", email="operation1@qq.com", password="123456",
                                             department=operation)
-        test06 = AIUser.objects.create_user(realname="测试6号", email="06xxx@qq.com", password="123456",
+        test06 = AIUser.objects.create_user(realname="市场1号", email="marketing1@qq.com", password="123456",
                                             department=marketing)
-        test07 = AIUser.objects.create_user(realname="测试7号", email="07xxx@qq.com", password="123456",
+        test07 = AIUser.objects.create_user(realname="财务1号", email="finance1@qq.com", password="123456",
                                             department=finance)
-        test08 = AIUser.objects.create_user(realname="测试8号", email="08xxx@qq.com", password="123456",
+        test08 = AIUser.objects.create_user(realname="人力1号", email="human_res1@qq.com", password="123456",
                                             department=human_res)
 
     # 部门指定人选

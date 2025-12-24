@@ -15,8 +15,13 @@ const getStaffList = (page=1, size=10) => {
   const path = `/staff/staff?page=${page}&size=${size}`;
   return http.get(path);
 }
+const updateStaffStatus = (staff_id, status) => {
+  const path = "/staff/staff/" + staff_id;
+  return http.put(path, { status });
+};
 export default {
   getAllDeaprtment,
   addStaff,
-  getStaffList
+  getStaffList,
+  updateStaffStatus
 }

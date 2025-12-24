@@ -22,8 +22,8 @@ class AddStaffSerializer(serializers.Serializer):
             raise serializers.ValidationError('该邮箱已存在！')
 
         # 2、验证当前用户是否为部门的leader
-        if request.user.department.leader.id != request.user.id:
-            raise serializers.ValidationError("非部门leader不能添加员工！")
+        if request.user.department.leader.uid != request.user.uid:
+            raise serializers.ValidationError("\u975e\u90e8\u95e8leader\u4e0d\u80fd\u6dfb\u52a0\u5458\u5de5\uff01")
 
         return attrs
 

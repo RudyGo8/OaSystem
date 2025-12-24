@@ -1,6 +1,7 @@
 from django.db import models
 from django.contrib.auth.models import PermissionsMixin, BaseUserManager, AbstractBaseUser
 from django.contrib.auth.hashers import make_password
+from shortuuid.django_fields import ShortUUIDField
 
 
 # Create your models here.
@@ -53,6 +54,8 @@ class AIUser(AbstractBaseUser, PermissionsMixin):
     """
     自定义User模型
     """
+    # 设置UUID为主键，但是其他表引用ID时会报错，因此需要将关联的表全部删掉重新迁移
+    uid = ShortUUIDField(primary_key=True)
     realname = models.CharField(max_length=150, unique=False)
     email = models.EmailField(unique=True, blank=False)
     is_staff = models.BooleanField(default=True)
