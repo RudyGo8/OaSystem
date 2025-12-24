@@ -98,6 +98,7 @@ class StaffViewSet(
             return AddStaffSerializer
 
     def get_queryset(self):
+        print(self.request.query_params)
         queryset = self.queryset
         user = self.request.user
         if user.department.name != '董事会':

@@ -89,3 +89,194 @@ Trying again in 12.00 seconds... (6/100)
 2025-12-24 13:13:36,370 - celery.app.trace - INFO - Task send_mail_task[815a2a68-57df-4f9d-9693-7428a5690274] succeeded in 1.3119999999998981s: None
 2025-12-24 17:28:10,328 - celery.worker.strategy - INFO - Task send_mail_task[338e48fe-734b-45d3-80df-2a9e71e0b4c9] received
 2025-12-24 17:28:11,718 - celery.app.trace - INFO - Task send_mail_task[338e48fe-734b-45d3-80df-2a9e71e0b4c9] succeeded in 1.3909999999996217s: None
+2025-12-24 19:01:33,082 - celery.worker.consumer.consumer - WARNING - consumer: Connection to broker lost. Trying to re-establish the connection...
+Traceback (most recent call last):
+  File "F:\测试开发\AI_Demo1\aibackend\.venv\Lib\site-packages\redis\connection.py", line 650, in read_response
+    response = self._parser.read_response(disable_decoding=disable_decoding)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\测试开发\AI_Demo1\aibackend\.venv\Lib\site-packages\redis\_parsers\resp2.py", line 15, in read_response
+    result = self._read_response(disable_decoding=disable_decoding)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\测试开发\AI_Demo1\aibackend\.venv\Lib\site-packages\redis\_parsers\resp2.py", line 25, in _read_response
+    raw = self._buffer.readline()
+          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\测试开发\AI_Demo1\aibackend\.venv\Lib\site-packages\redis\_parsers\socket.py", line 115, in readline
+    self._read_from_socket()
+  File "F:\测试开发\AI_Demo1\aibackend\.venv\Lib\site-packages\redis\_parsers\socket.py", line 65, in _read_from_socket
+    data = self._sock.recv(socket_read_size)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\测试开发\AI_Demo1\aibackend\.venv\Lib\site-packages\gevent\_socketcommon.py", line 656, in recv
+    return self._sock.recv(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] 远程主机强迫关闭了一个现有的连接。
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "F:\测试开发\AI_Demo1\aibackend\.venv\Lib\site-packages\celery\worker\consumer\consumer.py", line 346, in start
+    blueprint.start(self)
+  File "F:\测试开发\AI_Demo1\aibackend\.venv\Lib\site-packages\celery\bootsteps.py", line 116, in start
+    step.start(parent)
+  File "F:\测试开发\AI_Demo1\aibackend\.venv\Lib\site-packages\celery\worker\consumer\consumer.py", line 790, in start
+    c.loop(*c.loop_args())
+  File "F:\测试开发\AI_Demo1\aibackend\.venv\Lib\site-packages\celery\worker\loops.py", line 143, in synloop
+    _loop_cycle()
+  File "F:\测试开发\AI_Demo1\aibackend\.venv\Lib\site-packages\celery\worker\loops.py", line 132, in _loop_cycle
+    connection.drain_events(timeout=2.0)
+  File "F:\测试开发\AI_Demo1\aibackend\.venv\Lib\site-packages\kombu\connection.py", line 343, in drain_events
+    return self.transport.drain_events(self.connection, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\测试开发\AI_Demo1\aibackend\.venv\Lib\site-packages\kombu\transport\virtual\base.py", line 997, in drain_events
+    get(self._deliver, timeout=timeout)
+  File "F:\测试开发\AI_Demo1\aibackend\.venv\Lib\site-packages\kombu\transport\redis.py", line 601, in get
+    ret = self.handle_event(fileno, event)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\测试开发\AI_Demo1\aibackend\.venv\Lib\site-packages\kombu\transport\redis.py", line 583, in handle_event
+    return self.on_readable(fileno), self
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\测试开发\AI_Demo1\aibackend\.venv\Lib\site-packages\kombu\transport\redis.py", line 579, in on_readable
+    chan.handlers[type]()
+  File "F:\测试开发\AI_Demo1\aibackend\.venv\Lib\site-packages\kombu\transport\redis.py", line 982, in _brpop_read
+    dest__item = self.client.parse_response(self.client.connection,
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\测试开发\AI_Demo1\aibackend\.venv\Lib\site-packages\redis\client.py", line 651, in parse_response
+    response = connection.read_response()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\测试开发\AI_Demo1\aibackend\.venv\Lib\site-packages\redis\connection.py", line 658, in read_response
+    raise ConnectionError(f"Error while reading from {host_error} : {e.args}")
+redis.exceptions.ConnectionError: Error while reading from 127.0.0.1:6379 : (10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None)
+2025-12-24 19:01:35,115 - py.warnings - WARNING - F:\测试开发\AI_Demo1\aibackend\.venv\Lib\site-packages\celery\worker\consumer\consumer.py:397: CPendingDeprecationWarning: 
+In Celery 5.1 we introduced an optional breaking change which
+on connection loss cancels all currently executed tasks with late acknowledgement enabled.
+These tasks cannot be acknowledged as the connection is gone, and the tasks are automatically redelivered
+back to the queue. You can enable this behavior using the worker_cancel_long_running_tasks_on_connection_loss
+setting. In Celery 5.1 it is set to False by default. The setting will be set to True by default in Celery 6.0.
+
+  warnings.warn(CANCEL_TASKS_BY_DEFAULT, CPendingDeprecationWarning)
+
+2025-12-24 19:01:35,117 - celery.worker.consumer.consumer - INFO - Temporarily reducing the prefetch count to 4 to avoid over-fetching since 0 tasks are currently being processed.
+The prefetch count will be gradually restored to 0 as the tasks complete processing.
+2025-12-24 19:01:37,148 - celery.redirected - WARNING - Traceback (most recent call last):
+2025-12-24 19:01:37,149 - celery.redirected - WARNING -   File "F:\测试开发\AI_Demo1\aibackend\.venv\Lib\site-packages\redis\connection.py", line 650, in read_response
+    response = self._parser.read_response(disable_decoding=disable_decoding)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-24 19:01:37,149 - celery.redirected - WARNING -   File "F:\测试开发\AI_Demo1\aibackend\.venv\Lib\site-packages\redis\_parsers\resp2.py", line 15, in read_response
+    result = self._read_response(disable_decoding=disable_decoding)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-24 19:01:37,149 - celery.redirected - WARNING -   File "F:\测试开发\AI_Demo1\aibackend\.venv\Lib\site-packages\redis\_parsers\resp2.py", line 25, in _read_response
+    raw = self._buffer.readline()
+          ^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-24 19:01:37,149 - celery.redirected - WARNING -   File "F:\测试开发\AI_Demo1\aibackend\.venv\Lib\site-packages\redis\_parsers\socket.py", line 115, in readline
+    self._read_from_socket()
+2025-12-24 19:01:37,150 - celery.redirected - WARNING -   File "F:\测试开发\AI_Demo1\aibackend\.venv\Lib\site-packages\redis\_parsers\socket.py", line 65, in _read_from_socket
+    data = self._sock.recv(socket_read_size)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-24 19:01:37,150 - celery.redirected - WARNING -   File "F:\测试开发\AI_Demo1\aibackend\.venv\Lib\site-packages\gevent\_socketcommon.py", line 656, in recv
+    return self._sock.recv(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^
+2025-12-24 19:01:37,150 - celery.redirected - WARNING - ConnectionResetError: [WinError 10054] 远程主机强迫关闭了一个现有的连接。
+2025-12-24 19:01:37,150 - celery.redirected - WARNING - 
+During handling of the above exception, another exception occurred:
+2025-12-24 19:01:37,150 - celery.redirected - WARNING - Traceback (most recent call last):
+2025-12-24 19:01:37,150 - celery.redirected - WARNING -   File "F:\测试开发\AI_Demo1\aibackend\.venv\Lib\site-packages\redis\retry.py", line 105, in call_with_retry
+    return do()
+           ^^^^
+2025-12-24 19:01:37,150 - celery.redirected - WARNING -   File "F:\测试开发\AI_Demo1\aibackend\.venv\Lib\site-packages\redis\client.py", line 915, in <lambda>
+    lambda: command(*args, **kwargs),
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-24 19:01:37,150 - celery.redirected - WARNING -   File "F:\测试开发\AI_Demo1\aibackend\.venv\Lib\site-packages\redis\client.py", line 936, in try_read
+    return conn.read_response(disconnect_on_error=False, push_request=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-24 19:01:37,151 - celery.redirected - WARNING -   File "F:\测试开发\AI_Demo1\aibackend\.venv\Lib\site-packages\redis\connection.py", line 658, in read_response
+    raise ConnectionError(f"Error while reading from {host_error} : {e.args}")
+2025-12-24 19:01:37,151 - celery.redirected - WARNING - redis.exceptions.ConnectionError: Error while reading from 127.0.0.1:6379 : (10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None)
+2025-12-24 19:01:37,151 - celery.redirected - WARNING - 
+During handling of the above exception, another exception occurred:
+2025-12-24 19:01:37,151 - celery.redirected - WARNING - Traceback (most recent call last):
+2025-12-24 19:01:37,151 - celery.redirected - WARNING -   File "F:\测试开发\AI_Demo1\aibackend\.venv\Lib\site-packages\redis\connection.py", line 389, in connect_check_health
+    sock = self.retry.call_with_retry(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-24 19:01:37,151 - celery.redirected - WARNING -   File "F:\测试开发\AI_Demo1\aibackend\.venv\Lib\site-packages\redis\retry.py", line 105, in call_with_retry
+    return do()
+           ^^^^
+2025-12-24 19:01:37,151 - celery.redirected - WARNING -   File "F:\测试开发\AI_Demo1\aibackend\.venv\Lib\site-packages\redis\connection.py", line 390, in <lambda>
+    lambda: self._connect(), lambda error: self.disconnect(error)
+            ^^^^^^^^^^^^^^^
+2025-12-24 19:01:37,151 - celery.redirected - WARNING -   File "F:\测试开发\AI_Demo1\aibackend\.venv\Lib\site-packages\redis\connection.py", line 803, in _connect
+    raise err
+2025-12-24 19:01:37,163 - celery.redirected - WARNING -   File "F:\测试开发\AI_Demo1\aibackend\.venv\Lib\site-packages\redis\connection.py", line 787, in _connect
+    sock.connect(socket_address)
+2025-12-24 19:01:37,163 - celery.redirected - WARNING -   File "F:\测试开发\AI_Demo1\aibackend\.venv\Lib\site-packages\gevent\_socketcommon.py", line 586, in connect
+    self._internal_connect(address)
+2025-12-24 19:01:37,163 - celery.redirected - WARNING -   File "F:\测试开发\AI_Demo1\aibackend\.venv\Lib\site-packages\gevent\_socketcommon.py", line 630, in _internal_connect
+    raise _SocketError(err, strerror(err))
+2025-12-24 19:01:37,163 - celery.redirected - WARNING - ConnectionRefusedError: [Errno 10061] [WinError 10061] 由于目标计算机积极拒绝，无法连接。
+2025-12-24 19:01:37,163 - celery.redirected - WARNING - 
+During handling of the above exception, another exception occurred:
+2025-12-24 19:01:37,163 - celery.redirected - WARNING - Traceback (most recent call last):
+2025-12-24 19:01:37,163 - celery.redirected - WARNING -   File "src/gevent/_waiter.py", line 122, in gevent._gevent_c_waiter.Waiter.switch
+2025-12-24 19:01:37,164 - celery.redirected - WARNING -   File "F:\测试开发\AI_Demo1\aibackend\.venv\Lib\site-packages\celery\worker\pidbox.py", line 118, in loop
+    connection.drain_events(timeout=1.0)
+2025-12-24 19:01:37,164 - celery.redirected - WARNING -   File "F:\测试开发\AI_Demo1\aibackend\.venv\Lib\site-packages\kombu\connection.py", line 343, in drain_events
+    return self.transport.drain_events(self.connection, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-24 19:01:37,164 - celery.redirected - WARNING -   File "F:\测试开发\AI_Demo1\aibackend\.venv\Lib\site-packages\kombu\transport\virtual\base.py", line 997, in drain_events
+    get(self._deliver, timeout=timeout)
+2025-12-24 19:01:37,164 - celery.redirected - WARNING -   File "F:\测试开发\AI_Demo1\aibackend\.venv\Lib\site-packages\kombu\transport\redis.py", line 601, in get
+    ret = self.handle_event(fileno, event)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-24 19:01:37,164 - celery.redirected - WARNING -   File "F:\测试开发\AI_Demo1\aibackend\.venv\Lib\site-packages\kombu\transport\redis.py", line 583, in handle_event
+    return self.on_readable(fileno), self
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-24 19:01:37,164 - celery.redirected - WARNING -   File "F:\测试开发\AI_Demo1\aibackend\.venv\Lib\site-packages\kombu\transport\redis.py", line 579, in on_readable
+    chan.handlers[type]()
+2025-12-24 19:01:37,164 - celery.redirected - WARNING -   File "F:\测试开发\AI_Demo1\aibackend\.venv\Lib\site-packages\kombu\transport\redis.py", line 931, in _receive
+    ret.append(self._receive_one(c))
+               ^^^^^^^^^^^^^^^^^^^^
+2025-12-24 19:01:37,164 - celery.redirected - WARNING -   File "F:\测试开发\AI_Demo1\aibackend\.venv\Lib\site-packages\kombu\transport\redis.py", line 941, in _receive_one
+    response = c.parse_response()
+               ^^^^^^^^^^^^^^^^^^
+2025-12-24 19:01:37,164 - celery.redirected - WARNING -   File "F:\测试开发\AI_Demo1\aibackend\.venv\Lib\site-packages\redis\client.py", line 938, in parse_response
+    response = self._execute(conn, try_read)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-24 19:01:37,165 - celery.redirected - WARNING -   File "F:\测试开发\AI_Demo1\aibackend\.venv\Lib\site-packages\redis\client.py", line 914, in _execute
+    return conn.retry.call_with_retry(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-24 19:01:37,165 - celery.redirected - WARNING -   File "F:\测试开发\AI_Demo1\aibackend\.venv\Lib\site-packages\redis\retry.py", line 108, in call_with_retry
+    fail(error)
+2025-12-24 19:01:37,165 - celery.redirected - WARNING -   File "F:\测试开发\AI_Demo1\aibackend\.venv\Lib\site-packages\redis\client.py", line 916, in <lambda>
+    lambda _: self._reconnect(conn),
+              ^^^^^^^^^^^^^^^^^^^^^
+2025-12-24 19:01:37,165 - celery.redirected - WARNING -   File "F:\测试开发\AI_Demo1\aibackend\.venv\Lib\site-packages\redis\client.py", line 904, in _reconnect
+    conn.connect()
+2025-12-24 19:01:37,165 - celery.redirected - WARNING -   File "F:\测试开发\AI_Demo1\aibackend\.venv\Lib\site-packages\redis\connection.py", line 380, in connect
+    self.connect_check_health(check_health=True)
+2025-12-24 19:01:37,816 - celery.redirected - WARNING -   File "F:\测试开发\AI_Demo1\aibackend\.venv\Lib\site-packages\redis\connection.py", line 397, in connect_check_health
+    raise ConnectionError(self._error_message(e))
+2025-12-24 19:01:37,816 - celery.redirected - WARNING - redis.exceptions.ConnectionError: Error 10061 connecting to 127.0.0.1:6379. [WinError 10061] 由于目标计算机积极拒绝，无法连接。.
+2025-12-24 19:01:37,817 - celery.redirected - WARNING - 2025-12-24T11:01:37Z
+2025-12-24 19:01:37,817 - celery.redirected - WARNING -  
+2025-12-24 19:01:37,818 - celery.redirected - WARNING - <built-in method switch of gevent._gevent_c_greenlet_primitives.TrackedRawGreenlet object at 0x000001981360A280> failed with ConnectionError
+2025-12-24 20:14:45,227 - celery.worker.consumer.consumer - ERROR - consumer: Cannot connect to redis://127.0.0.1:6379/1: Error 10061 connecting to 127.0.0.1:6379. [WinError 10061] 由于目标计算机积极拒绝，无法连接。..
+Trying again in 2.00 seconds... (1/100)
+
+2025-12-24 20:14:49,273 - celery.worker.consumer.consumer - ERROR - consumer: Cannot connect to redis://127.0.0.1:6379/1: Error 10061 connecting to 127.0.0.1:6379. [WinError 10061] 由于目标计算机积极拒绝，无法连接。..
+Trying again in 4.00 seconds... (2/100)
+
+2025-12-24 20:14:55,298 - celery.worker.consumer.consumer - ERROR - consumer: Cannot connect to redis://127.0.0.1:6379/1: Error 10061 connecting to 127.0.0.1:6379. [WinError 10061] 由于目标计算机积极拒绝，无法连接。..
+Trying again in 6.00 seconds... (3/100)
+
+2025-12-24 20:15:03,337 - celery.worker.consumer.consumer - ERROR - consumer: Cannot connect to redis://127.0.0.1:6379/1: Error 10061 connecting to 127.0.0.1:6379. [WinError 10061] 由于目标计算机积极拒绝，无法连接。..
+Trying again in 8.00 seconds... (4/100)
+
+2025-12-24 20:15:13,375 - celery.worker.consumer.consumer - ERROR - consumer: Cannot connect to redis://127.0.0.1:6379/1: Error 10061 connecting to 127.0.0.1:6379. [WinError 10061] 由于目标计算机积极拒绝，无法连接。..
+Trying again in 10.00 seconds... (5/100)
+
+2025-12-24 20:15:25,408 - celery.worker.consumer.consumer - ERROR - consumer: Cannot connect to redis://127.0.0.1:6379/1: Error 10061 connecting to 127.0.0.1:6379. [WinError 10061] 由于目标计算机积极拒绝，无法连接。..
+Trying again in 12.00 seconds... (6/100)
+
+2025-12-24 20:15:37,418 - celery.worker.consumer.connection - INFO - Connected to redis://127.0.0.1:6379/1
+2025-12-24 20:15:37,422 - celery.worker.consumer.mingle - INFO - mingle: searching for neighbors
+2025-12-24 20:15:38,443 - celery.worker.consumer.mingle - INFO - mingle: all alone
+2025-12-24 20:15:38,449 - celery.apps.worker - INFO - celery@Ryder ready.
+2025-12-24 20:15:38,451 - celery.worker.pidbox - INFO - pidbox: Connected to redis://127.0.0.1:6379/1.

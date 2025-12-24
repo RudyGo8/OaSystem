@@ -7,6 +7,13 @@ import staffHttp from "@/api/staffHttp";
 import { ElMessage } from "element-plus";
 import Dialog from "@/components/Dialog.vue";
 
+let filterForm = reactive({
+  department_id: null,
+  realname: "",
+  date_joined: [],
+});
+let departments = ref([]);
+
 let dialogVisible = ref(false);
 let staffForm = reactive({
   status: 1,
@@ -23,7 +30,8 @@ let handleIndex = 0;
 async function fetchStaffList(page, page_size) {
   try {
     // 获取员工列表
-    let data = await staffHttp.getStaffList(page, page_size);
+    console.log(filterForm);
+    let data = await staffHttp.getStaffList(page, page_size, filterForm);
     pagination.total = data.count;
     staffs.value = data.results;
   } catch (detail) {
@@ -33,6 +41,12 @@ async function fetchStaffList(page, page_size) {
 
 onMounted(async () => {
   fetchStaffList(1, page_size.value);
+  try {
+    let data = await staffHttp.getAllDeaprtment()
+    departments.value = data.results;
+  }catch(detail){
+    ElMessage.error(detail)
+  }
 });
 // 监听分页
 watch(
@@ -56,7 +70,7 @@ const onEditDialog = (index) => {
   let staff = staffs.value[index];
   staffForm.status = staff.status;
 };
-const onSUbmitEditStaff = async () => {
+const onSubmitEditStaff = async () => {
   let staff = staffs.value[handleIndex];
   try {
     let newstaff = await staffHttp.updateStaffStatus(staff.uid, staffForm.status);
@@ -67,10 +81,16 @@ const onSUbmitEditStaff = async () => {
     ElMessage.error(detail);
   }
 };
+const onSearch = () => {
+  fetchStaffList(1, page_size.value);
+};
+const onDownload = () => {};
+
+const onUploadSuccess = () => {};
 </script>
 
 <template>
-  <Dialog title="修改员工状态" v-model="dialogVisible" @submit="onSUbmitEditStaff">
+  <Dialog title="修改员工状态" v-model="dialogVisible" @submit="onSubmitEditStaff">
     <el-form :model="staffform">
       <el-form-item label="状态" prop="title">
         <el-radio-group v-model="staffForm.status" class="ml-4">
@@ -81,6 +101,37 @@ const onSUbmitEditStaff = async () => {
     </el-form>
   </Dialog>
   <Main title="员工列表">
+    <el-card>
+      <el-form :inline="true" class="my-form-inline">
+        <el-form-item label="部门">
+          <el-select multiple v-model="filterForm.department_id">
+            <el-option v-for="department in departments" :label="department.name" :value="department.id" :key="department.name" />
+          </el-select>
+        </el-form-item>
+
+        <el-form-item label="姓名">
+          <el-input v-model="filterForm.realname" />
+        </el-form-item>
+
+        <el-form-item label="入职时间">
+          <el-date-picker v-model="filterForm.date_joined" type="daterange" range-separator="到" start-placeholder="起始日期" end-placeholder="结束日期" format="YYYY-MM-DD" value-format="YYYY-MM-DD" />
+        </el-form-item>
+
+        <el-form-item>
+          <el-button type="primary" icon="Search" @click="onSearch"></el-button>
+        </el-form-item>
+
+        <el-form-item>
+          <el-button type="danger" icon="Download" @click="onDownload">下载</el-button>
+        </el-form-item>
+
+        <el-form-item>
+          <el-upload class="upload-button" action="" :on-success="onUploadSuccess" :show-file-list="false" :auto-upload="true" accept=".xlsx, .xls">
+            <el-button type="danger" icon="Upload">上传</el-button>
+          </el-upload>
+        </el-form-item>
+      </el-form>
+    </el-card>
     <el-card>
       <el-table :data="staffs" style="width: 100%">
         <el-table-column label="序号">
@@ -124,4 +175,24 @@ const onSUbmitEditStaff = async () => {
   </Main>
 </template>
 
-<style scoped></style>
+<style scoped>
+.el-form-item {
+  align-items: center; /*垂直居中 */
+}
+
+.my-form-inline .el-input {
+  --el-input-width: 140px;
+}
+
+.my-form-inline .el-select {
+  --el-select-width: 140px;
+}
+
+.my-form-inline .el-form-item {
+  margin-right: 30px;
+}
+
+:deep(.upload-button) {
+  display: inline-flex !important; /* 消除行内块间隙 */
+}
+</style>
