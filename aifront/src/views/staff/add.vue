@@ -25,13 +25,13 @@ let rules = reactive({
 });
 
 const onSubmit = () => {
-  formRef.value.validata(async (valid, fields) => {
+  formRef.value.validate(async (valid, fields) => {
     if (valid) {
       try {
         console.log(staffForm);
-        await staffHttp.addStaff(staffForm.email, staffForm.username, staffForm.password);
+        await staffHttp.addStaff(staffForm.email, staffForm.realname, staffForm.password);
         ElMessage.success("员工添加成功");
-        router.push("/staff/list");
+        route.push({name: "staff_list"});
       } catch (detail) {
         ElMessage.error(detail);
       }

@@ -9,14 +9,17 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from AI_Demo1 import settings
-from apps.ai_auth.models import AIDepartment
+from apps.ai_auth.models import AIDepartment, UserStatusChoices
 from apps.ai_auth.serializers import DepartmentSerializer
-from .serializers import AddStaffSerializer
+from .serializers import AddStaffSerializer, ActiveStaffSerializer
 from apps.ai_auth.models import AIUser
 from django.core.mail import send_mail
 
 from AI_Demo1.celery import debug_task
 from .tasks import send_mail_task
+from django.views import View
+from django.http.response import JsonResponse
+from urllib import parse
 
 aes = aeser.AESCipher(settings.SECRET_KEY)
 
@@ -24,6 +27,42 @@ aes = aeser.AESCipher(settings.SECRET_KEY)
 class DepartmentListView(ListAPIView):
     queryset = AIDepartment.objects.all()
     serializer_class = DepartmentSerializer
+
+
+# 激活用户
+# 1.用户访问激活的链接，视图中可以获取到token，然后通过token去解密，获取邮箱，然后发送邮件给用户
+# 2.用户点击链接，跳转到激活页面，页面中显示一个激活的按钮，点击按钮，发送一个请求给服务器，请求中包含token，服务器收到请求后，解密token，获取邮箱，然后给用户发送邮件，邮件中包含一个激活的链接，用户点击链接后，跳转到激活页面，页面中显示一个激活的按钮，点击按钮，发送一个请求给服务器，请求中包含邮箱，服务器
+class ActiveStaffView(View):
+    def get(self, request):
+        # 获取token，并把token存储在cookie中，方便下次用户传过来
+        # http://127.0.0.1:8000/staff/staff?token=kkORExakZiIlLuoOCWyz9nMNwT2RvJAIAc1SKRRChPu3UCpfOaTdazU966aVvCrH
+        token = request.GET.get('token')
+        response = render(request, 'active.html')
+        response.set_cookie('token', token)
+        return response
+
+    def post(self, request):
+        try:
+            token = request.COOKIES.get('token')
+            email = aes.decrypt(token)
+            # 继承View时，使用data=request.POST获取
+            serializer = ActiveStaffSerializer(data=request.POST)
+
+            if serializer.is_valid():
+                form_email = serializer.validated_data.get('email')
+                user = serializer.validated_data.get('user')
+                if email != form_email:
+                    return JsonResponse({'code': 400, 'message': '邮箱不一致！'})
+                user.status = UserStatusChoices.ACTIVED
+                user.save()
+                return JsonResponse({'code': 200, 'message': '激活成功！'})
+            else:
+                detail = list(serializer.errors.values())[0][0]
+                return JsonResponse({'code': 400, 'message': detail})
+
+        except Exception as e:
+            print(e)
+            return JsonResponse({'code': 400, 'message': 'token错误！'})
 
 
 class StaffView(APIView):
@@ -47,7 +86,7 @@ class StaffView(APIView):
         # 加密
         token = aes.encrypt(email)
         # 将视图反转成为链接 /staff/active?token=xxx
-        active_path = reverse('staff:active_staff') + '?token=' + token
+        active_path = reverse('staff:staff_active') + '?' + parse.urlencode({'token': token})
         # http://127.0.0.1:8000/staff/active?token=xxx
         active_url = self.request.build_absolute_uri(active_path)
 
@@ -61,10 +100,7 @@ class StaffView(APIView):
         # send_mail(f'【智能OA助手】账户激活', recipient_list=[email], message=message,
         #           from_email=settings.DEFAULT_FROM_EMAIL)
 
-
         send_mail_task.delay(email, subject, message)
-
-
 
 
 class TestCeleryView(APIView):

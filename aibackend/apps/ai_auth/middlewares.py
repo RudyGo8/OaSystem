@@ -22,7 +22,7 @@ class LoginCheckMiddleware(MiddlewareMixin):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.white_list = ['/auth/login']
+        self.white_list = ['/auth/login', '/staff/active']
 
     def process_view(self, request, view_func, view_args, view_kwargs):
         # 1.如果返回None，则继续执行视图函数

@@ -6,7 +6,7 @@
 from rest_framework import serializers
 from django.contrib.auth import get_user_model
 
-OAUser = get_user_model()
+User = get_user_model()
 
 
 class AddStaffSerializer(serializers.Serializer):
@@ -18,11 +18,27 @@ class AddStaffSerializer(serializers.Serializer):
         request = self.context.get('request')
         email = attrs.get('email')
         # 1、验证邮箱是否存在
-        if OAUser.objects.filter(email=email).exists():
+        if User.objects.filter(email=email).exists():
             raise serializers.ValidationError('该邮箱已存在！')
 
         # 2、验证当前用户是否为部门的leader
         if request.user.department.leader.id != request.user.id:
             raise serializers.ValidationError("非部门leader不能添加员工！")
+
+        return attrs
+
+
+class ActiveStaffSerializer(serializers.Serializer):
+    email = serializers.EmailField()
+    password = serializers.CharField(max_length=20, error_messages={'required': '请输入密码！'})
+
+    def validate(self, attrs):
+        email = attrs.get('email')
+        password = attrs.get('password')
+        user = User.objects.filter(email=email).first()
+
+        if not user or not user.check_password(password):
+            raise serializers.ValidationError('邮箱或密码错误！')
+        attrs['user'] = user
 
         return attrs

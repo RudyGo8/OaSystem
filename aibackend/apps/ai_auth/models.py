@@ -5,6 +5,14 @@ from django.contrib.auth.hashers import make_password
 
 # Create your models here.
 
+class UserStatusChoices(models.IntegerChoices):
+    # 已经激活的
+    ACTIVED = 1
+    # 没有激活
+    UNACTIVE = 2
+    # 被锁定
+    LOCKED = 3
+
 
 class AIUserManager(BaseUserManager):
     use_in_migrations = True
@@ -30,6 +38,8 @@ class AIUserManager(BaseUserManager):
     def create_superuser(self, realname, email=None, password=None, **extra_fields):
         extra_fields.setdefault("is_staff", True)
         extra_fields.setdefault("is_superuser", True)
+        # 创建超级用户时为激活状态
+        extra_fields.setdefault("status", UserStatusChoices.ACTIVED)
 
         if extra_fields.get("is_staff") is not True:
             raise ValueError("Superuser must have is_staff=True.")
@@ -46,6 +56,7 @@ class AIUser(AbstractBaseUser, PermissionsMixin):
     realname = models.CharField(max_length=150, unique=False)
     email = models.EmailField(unique=True, blank=False)
     is_staff = models.BooleanField(default=True)
+    status = models.IntegerField(choices=UserStatusChoices.choices, default=UserStatusChoices.UNACTIVE)
     is_active = models.BooleanField(default=True)
     date_joined = models.DateTimeField(auto_now=True)
     department = models.ForeignKey(

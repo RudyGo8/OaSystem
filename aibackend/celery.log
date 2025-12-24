@@ -56,3 +56,34 @@ KeyError: 'send_mail_task'
 2025-12-23 19:53:01,019 - celery.apps.worker - INFO - celery@Ryder ready.
 2025-12-23 19:53:17,098 - celery.worker.strategy - INFO - Task send_mail_task[d849daed-ef1f-4b33-bad9-9d6c0b906a8c] received
 2025-12-23 19:53:18,412 - celery.app.trace - INFO - Task send_mail_task[d849daed-ef1f-4b33-bad9-9d6c0b906a8c] succeeded in 1.312000000005355s: None
+2025-12-24 10:31:18,394 - celery.worker.consumer.consumer - ERROR - consumer: Cannot connect to redis://127.0.0.1:6379/1: Error 10061 connecting to 127.0.0.1:6379. [WinError 10061] 由于目标计算机积极拒绝，无法连接。..
+Trying again in 2.00 seconds... (1/100)
+
+2025-12-24 10:31:22,441 - celery.worker.consumer.consumer - ERROR - consumer: Cannot connect to redis://127.0.0.1:6379/1: Error 10061 connecting to 127.0.0.1:6379. [WinError 10061] 由于目标计算机积极拒绝，无法连接。..
+Trying again in 4.00 seconds... (2/100)
+
+2025-12-24 10:31:28,492 - celery.worker.consumer.consumer - ERROR - consumer: Cannot connect to redis://127.0.0.1:6379/1: Error 10061 connecting to 127.0.0.1:6379. [WinError 10061] 由于目标计算机积极拒绝，无法连接。..
+Trying again in 6.00 seconds... (3/100)
+
+2025-12-24 10:31:36,526 - celery.worker.consumer.consumer - ERROR - consumer: Cannot connect to redis://127.0.0.1:6379/1: Error 10061 connecting to 127.0.0.1:6379. [WinError 10061] 由于目标计算机积极拒绝，无法连接。..
+Trying again in 8.00 seconds... (4/100)
+
+2025-12-24 10:31:46,565 - celery.worker.consumer.consumer - ERROR - consumer: Cannot connect to redis://127.0.0.1:6379/1: Error 10061 connecting to 127.0.0.1:6379. [WinError 10061] 由于目标计算机积极拒绝，无法连接。..
+Trying again in 10.00 seconds... (5/100)
+
+2025-12-24 10:31:58,610 - celery.worker.consumer.consumer - ERROR - consumer: Cannot connect to redis://127.0.0.1:6379/1: Error 10061 connecting to 127.0.0.1:6379. [WinError 10061] 由于目标计算机积极拒绝，无法连接。..
+Trying again in 12.00 seconds... (6/100)
+
+2025-12-24 10:32:10,615 - celery.worker.consumer.connection - INFO - Connected to redis://127.0.0.1:6379/1
+2025-12-24 10:32:10,637 - celery.worker.consumer.mingle - INFO - mingle: searching for neighbors
+2025-12-24 10:32:11,672 - celery.worker.consumer.mingle - INFO - mingle: all alone
+2025-12-24 10:32:11,679 - celery.apps.worker - INFO - celery@Ryder ready.
+2025-12-24 10:32:11,681 - celery.worker.pidbox - INFO - pidbox: Connected to redis://127.0.0.1:6379/1.
+2025-12-24 10:43:48,605 - celery.worker.strategy - INFO - Task send_mail_task[fc5213d4-3c56-40e2-842e-9d9aef8422a1] received
+2025-12-24 10:43:50,679 - celery.app.trace - INFO - Task send_mail_task[fc5213d4-3c56-40e2-842e-9d9aef8422a1] succeeded in 2.061999999999898s: None
+2025-12-24 12:13:56,062 - celery.worker.strategy - INFO - Task send_mail_task[b049b27e-7344-4d7f-bead-9f53fc73e1cc] received
+2025-12-24 12:13:57,288 - celery.app.trace - INFO - Task send_mail_task[b049b27e-7344-4d7f-bead-9f53fc73e1cc] succeeded in 1.2179999999998472s: None
+2025-12-24 12:19:58,555 - celery.worker.strategy - INFO - Task send_mail_task[15be46ba-812b-489d-9848-f235e42de92b] received
+2025-12-24 12:19:59,856 - celery.app.trace - INFO - Task send_mail_task[15be46ba-812b-489d-9848-f235e42de92b] succeeded in 1.3130000000001019s: None
+2025-12-24 13:13:35,058 - celery.worker.strategy - INFO - Task send_mail_task[815a2a68-57df-4f9d-9693-7428a5690274] received
+2025-12-24 13:13:36,370 - celery.app.trace - INFO - Task send_mail_task[815a2a68-57df-4f9d-9693-7428a5690274] succeeded in 1.3119999999998981s: None

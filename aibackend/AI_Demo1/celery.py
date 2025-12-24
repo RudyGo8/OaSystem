@@ -42,3 +42,6 @@ app.autodiscover_tasks()
 def debug_task(self):
     # print(f'Request: {self.request!r}')
     print(f'i want win!')
+
+# 启动
+# celery -A AI_Demo1 worker -l INFO -P gevent

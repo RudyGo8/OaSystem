@@ -5,9 +5,9 @@ const getAllDeaprtment = () => {
   return http.get(path)
 }
 
-const addStaff = (email,username, password)=> {
-  const path = "/staff/add"
-  return http.post(path, {email,username, password})
+const addStaff = (email,realname, password)=> {
+  const path = "/staff/staff"
+  return http.post(path, {email,realname, password})
 }
 export default {
   getAllDeaprtment,
