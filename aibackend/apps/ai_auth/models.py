@@ -80,6 +80,8 @@ class AIUser(AbstractBaseUser, PermissionsMixin):
     def get_short_name(self):
         """Return the short name for the user."""
         return self.realname
+    class Meta:
+        ordering = ("-date_joined",)
 
 
 class AIDepartment(models.Model):

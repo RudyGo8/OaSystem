@@ -1,6 +1,7 @@
+from django.contrib.auth import get_user_model
 from django.shortcuts import render
 from django.urls import reverse
-from rest_framework import status
+from rest_framework import status, generics
 from utils import aeser
 
 # Create your views here.
@@ -10,7 +11,7 @@ from rest_framework.views import APIView
 
 from AI_Demo1 import settings
 from apps.ai_auth.models import AIDepartment, UserStatusChoices
-from apps.ai_auth.serializers import DepartmentSerializer
+from apps.ai_auth.serializers import UserSerializer
 from .serializers import AddStaffSerializer, ActiveStaffSerializer
 from apps.ai_auth.models import AIUser
 from django.core.mail import send_mail
@@ -20,13 +21,17 @@ from .tasks import send_mail_task
 from django.views import View
 from django.http.response import JsonResponse
 from urllib import parse
+from rest_framework import exceptions
+from .pagination import StaffListPagination
+
+AIUser = get_user_model()
 
 aes = aeser.AESCipher(settings.SECRET_KEY)
 
 
 class DepartmentListView(ListAPIView):
     queryset = AIDepartment.objects.all()
-    serializer_class = DepartmentSerializer
+    serializer_class = UserSerializer
 
 
 # 激活用户
@@ -65,8 +70,34 @@ class ActiveStaffView(View):
             return JsonResponse({'code': 400, 'message': 'token错误！'})
 
 
-class StaffView(APIView):
-    def post(self, request):
+class StaffView(generics.ListCreateAPIView):
+    '''
+    返回员工列表逻辑：
+    1、如果是董事会的，那么返回所有员工
+    2、如果不是董事会的，但是是部门的leader，那么就返回部门的员工
+    3、如果不是董事会的，也不是部门leader，那么就抛出403错误
+    '''
+    queryset = AIUser.objects.all()
+    pagination_class = StaffListPagination
+
+    def get_serializer_class(self):
+        if self.request.method == 'GET':
+            return UserSerializer
+        else:
+            return AddStaffSerializer
+
+    def get_queryset(self):
+        queryset = self.queryset
+        user = self.request.user
+        if user.department.name != '董事会':
+            if user.id != user.department.leader.id:
+                print(user.department.leader.id)
+                raise exceptions.PermissionDenied
+            else:
+                queryset = queryset.filter(department_id=user.department.id)
+        return queryset.all()
+
+    def create(self, request, *args, **kwargs):
         serializer = AddStaffSerializer(data=request.data, context={'request': request})
         if serializer.is_valid():
             realname = serializer.validated_data['realname']
@@ -78,7 +109,6 @@ class StaffView(APIView):
             user.save()
             self.send_active_email(email)
             return Response()
-
         else:
             return Response(data={'detail': list(serializer.errors.values())[0][0]}, status=status.HTTP_400_BAD_REQUEST)
 
