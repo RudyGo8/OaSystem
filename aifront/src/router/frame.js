@@ -12,6 +12,8 @@ import inform from "@/views/inform/index.vue";
 import staff from "@/views/staff/index.vue";
 import llm_chat from "@/views/llm/index.vue";
 import llm_knowledge from "@/views/llm/knowledge.vue";
+import mcp from "@/views/mcp/index.vue";
+import mcp_server from "@/views/mcp/server.vue";
 import { PermissionChoices } from "@/stores/auth";
 
 const routes = [
@@ -162,6 +164,30 @@ const routes = [
           text: "知识库",
           permissions: [PermissionChoices.Staff],
         },
+      },
+      {
+        path: "/mcp",
+        name: "mcp",
+        component: mcp,
+        meta: {
+          icon: "Connection",
+          text: "MCP服务",
+          permissions: [PermissionChoices.Staff],
+          opt: "|",
+        },
+        children: [
+          {
+            path: "servers",
+            name: "mcp_servers",
+            component: mcp_server,
+            meta: {
+              icon: "Connection",
+              text: "服务管理",
+              permissions: [PermissionChoices.Staff],
+              opt: "|",
+            },
+          },
+        ],
       }
 
     ],

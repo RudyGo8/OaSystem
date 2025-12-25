@@ -44,6 +44,7 @@ INSTALLED_APPS = [
     'apps.image',
     'apps.home',
     'apps.llm_chat',
+    'apps.mcp',
 ]
 
 MIDDLEWARE = [

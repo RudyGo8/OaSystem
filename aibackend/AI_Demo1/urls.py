@@ -27,5 +27,6 @@ urlpatterns = [
     path('staff/', include('apps.staff.urls')),
     path('image/', include('apps.image.urls')),
     path('home/', include('apps.home.urls')),
-    path('llm/', include('apps.llm_chat.urls'))
+    path('llm/', include('apps.llm_chat.urls')),
+    path('mcp/', include('apps.mcp.urls'))
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
