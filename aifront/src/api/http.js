@@ -25,7 +25,7 @@ class Http {
   }
 
   post(path, data){
-    console.log('instance是否存在：', this.instance) // 核心：看是否为 undefined
+    // console.log('instance是否存在：', this.instance) // 核心：看是否为 undefined
     return new Promise(async (resolve, reject) => {
       try{
         
@@ -84,12 +84,6 @@ class Http {
       }
     });
   }
-
-  
-
-
-
-
 
 
   put(path, data){

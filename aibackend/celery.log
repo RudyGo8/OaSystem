@@ -610,3 +610,8 @@ Traceback (most recent call last):
   File "C:\Users\Mr.G\AppData\Local\Programs\Python\Python311\Lib\smtplib.py", line 908, in sendmail
     raise SMTPDataError(code, resp)
 smtplib.SMTPDataError: (550, b'The recipient may contain a non-existent account, please check the recipient address.')
+2025-12-25 14:45:47,368 - celery.worker.consumer.connection - INFO - Connected to redis://127.0.0.1:6379/1
+2025-12-25 14:45:47,370 - celery.worker.consumer.mingle - INFO - mingle: searching for neighbors
+2025-12-25 14:45:48,381 - celery.worker.consumer.mingle - INFO - mingle: all alone
+2025-12-25 14:45:48,386 - celery.worker.pidbox - INFO - pidbox: Connected to redis://127.0.0.1:6379/1.
+2025-12-25 14:45:48,390 - celery.apps.worker - INFO - celery@Ryder ready.

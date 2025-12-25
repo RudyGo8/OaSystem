@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     'apps.inform',
     'apps.staff',
     'apps.image',
+    'apps.home',
 ]
 
 MIDDLEWARE = [
@@ -166,3 +167,9 @@ CELERY_BROKER_URL = 'redis://127.0.0.1:6379/1'
 # 指定结果的接受地址
 CELERY_RESULT_BACKEND = 'redis://127.0.0.1:6379/2'
 
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.redis.RedisCache",
+        "LOCATION": "redis://127.0.0.1:6379/0",
+    }
+}
