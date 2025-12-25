@@ -7,7 +7,7 @@ import authHttp from "@/api/authHttp";
 import { ElMessage } from "element-plus";
 
 const authStore = useAuthStore();
-console.log("user:", authStore.user);
+// console.log("user:", authStore.user);
 
 let isCollapse = ref(false);
 let dialogVisible = ref(false);
@@ -95,7 +95,7 @@ const onSubmit = () => {
         :collapse-transition="false"
         
       >
-        <el-menu-item index="1">
+        <el-menu-item index="1" :route="{ name: 'home' }">
           <el-icon><HomeFilled /></el-icon>
           <span>首页</span>
         </el-menu-item>

@@ -10,7 +10,7 @@ class Http {
     });
     
     this.instance.interceptors.request.use((config) => {
-      console.log('request')
+      // console.log('request')
       const authStore = useAuthStore();
       const token = authStore.token;
       // console.log(token);

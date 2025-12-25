@@ -40,8 +40,8 @@ const onSubmit = async () => {
       let user = data.user;
       authStore.setUserToken(user, token);
       router.push({name: 'frame'})
-      console.log(token)
-      console.log(user)
+      // console.log(token)
+      // console.log(user)
   }catch(detail){
     ElMessage.error(detail)
   }

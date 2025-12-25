@@ -47,7 +47,7 @@ class LatestAbsentView(APIView):
         current_user = request.user
         queryset = Absent.objects
         if current_user.department.name != '董事会':
-            queryset = queryset.filter(request__department_id=current_user.department_id)
+            queryset = queryset.filter(requester__department=current_user.department)
         queryset = queryset.all().order_by('-create_time')[:10]
         serializer = AbsentSerializer(queryset, many=True)
         return Response(serializer.data, status=status.HTTP_200_OK)
@@ -59,6 +59,4 @@ class DepartmentStaffCountView(APIView):
     @method_decorator(cache_page(60 * 15))
     def get(self, request):
         rows = AIDepartment.objects.annotate(staff_count=Count('staffs')).order_by('id').values("name", "staff_count")
-        # print(rows)
-        print('='*10)
         return Response(rows, status=status.HTTP_200_OK)

@@ -9,6 +9,7 @@ import inform_list from '@/views/inform/list.vue'
 import { useAuthStore} from '@/stores/auth'
 import staff_add from '@/views/staff/add.vue'
 import staff_list from '@/views/staff/list.vue'
+import home from '@/views/home/home.vue'
 
 const router = createRouter({
   history: createWebHashHistory(import.meta.env.BASE_URL),
@@ -18,6 +19,7 @@ const router = createRouter({
       name: 'frame',
       component: frame,
       children: [
+        {path: '/', name: 'home', component: home},
         {path: 'absent/my', name: 'myabsent', component: myabsent},
         {path: 'absent/sub', name: 'subabsent', component: subabsent},
         {path: 'inform/publist', name: 'inform_publish', component: publish},
@@ -25,6 +27,7 @@ const router = createRouter({
         {path: 'inform/list', name: 'inform_list', component: inform_list},
         {path: 'staff/add', name: 'staff_add', component: staff_add},
         {path: 'staff/list', name: 'staff_list', component: staff_list},
+        
 
       ],
     },

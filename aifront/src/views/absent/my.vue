@@ -85,10 +85,10 @@ const onSubmitabsent = () => {
         end_time: absentform.date_range[1],
         request_content: absentform.request_content,
       };
-      console.log(data);
+      // console.log(data);
       try {
         let absent = await absenthttp.applyabsent(data);
-        console.log(absents);
+        // console.log(absents);
         absents.value.unshift(absent)
         ElMessage.success('成功！')
         dialogFormVisible.value = false;

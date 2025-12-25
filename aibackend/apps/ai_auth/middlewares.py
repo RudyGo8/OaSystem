@@ -27,13 +27,7 @@ class LoginCheckMiddleware(MiddlewareMixin):
     def process_view(self, request, view_func, view_args, view_kwargs):
         # 1.如果返回None，则继续执行视图函数
         # 2.如果返回一个HttpResponse对象，那么将不会执行视图以及后面的中间件代码
-        print(f'\n=== LoginCheckMiddleware ===')
-        print(f'Request path: {request.path}')
-        print(f'White list: {self.white_list}')
-        print(f'Is in whitelist: {request.path in self.white_list}')
-        
         if request.path in self.white_list or request.path.startswith(settings.MEDIA_URL):
-            print('Path is in whitelist, skipping authentication')
             request.user = AnonymousUser()
             request.auth = None
             return None
