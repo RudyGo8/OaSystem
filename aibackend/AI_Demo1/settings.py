@@ -43,6 +43,7 @@ INSTALLED_APPS = [
     'apps.staff',
     'apps.image',
     'apps.home',
+    'apps.llm_chat',
 ]
 
 MIDDLEWARE = [
@@ -88,6 +89,9 @@ DATABASES = {
         "PASSWORD": "123456",
         "HOST": "localhost",
         "PORT": "3306",
+        "OPTIONS": {
+            "charset": "utf8mb4",  # 支持 Emoji 表情
+        },
     }
 }
 
@@ -173,3 +177,9 @@ CACHES = {
         "LOCATION": "redis://127.0.0.1:6379/0",
     }
 }
+
+# DeepSeek API 配置
+from dotenv import load_dotenv
+import os
+load_dotenv()
+DEEPSEEK_API_KEY = os.getenv('DEEPSEEK_API_KEY', 'sk-your-deepseek-api-key')

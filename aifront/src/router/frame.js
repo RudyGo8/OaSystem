@@ -10,6 +10,8 @@ import home from "@/views/home/home.vue";
 import absent from "@/views/absent/index.vue";
 import inform from "@/views/inform/index.vue";
 import staff from "@/views/staff/index.vue";
+import llm_chat from "@/views/llm/index.vue";
+import llm_knowledge from "@/views/llm/knowledge.vue";
 import { PermissionChoices } from "@/stores/auth";
 
 const routes = [
@@ -140,6 +142,27 @@ const routes = [
           },
         ],
       },
+      {
+        path: "/llm_chat",
+        name: "llm_chat",
+        component: llm_chat,
+        meta: {
+          icon: "Avatar",
+          text: "LLM助手",
+          permissions: [PermissionChoices.Staff],
+              opt: "|",
+        },
+      },
+      {
+        path: "/llm_knowledge",
+        name: "llm_knowledge",
+        component: llm_knowledge,
+        meta: {
+          hidden: true,  // 不在菜单中显示
+          permissions: [PermissionChoices.Staff],
+        },
+      }
+
     ],
   },
 ];

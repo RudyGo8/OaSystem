@@ -27,8 +27,6 @@
       <change beforePath="$PROJECT_DIR$/apps/staff/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/staff/views.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/celery.log" beforeDir="false" afterPath="$PROJECT_DIR$/celery.log" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../aifront/src/router/frame.js" beforeDir="false" afterPath="$PROJECT_DIR$/../aifront/src/router/frame.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../aifront/src/views/login/login.vue" beforeDir="false" afterPath="$PROJECT_DIR$/../aifront/src/views/login/login.vue" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../aifront/src/views/main/frame.vue" beforeDir="false" afterPath="$PROJECT_DIR$/../aifront/src/views/main/frame.vue" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -197,7 +195,7 @@
       <workItem from="1766457197836" duration="23673000" />
       <workItem from="1766542929983" duration="18797000" />
       <workItem from="1766578134151" duration="8524000" />
-      <workItem from="1766628489665" duration="19039000" />
+      <workItem from="1766628489665" duration="23107000" />
     </task>
     <task id="LOCAL-00001" summary="add inform">
       <option name="closed" value="true" />
