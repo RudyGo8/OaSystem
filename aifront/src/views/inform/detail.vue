@@ -29,7 +29,7 @@ onMounted(async () => {
     // http://127.0.0.1:8000/inform/inform/1
     const pk = route.params.pk;
     let data = await informHttp.getInformDetail(pk);
-    console.log(data);
+    // console.log(data);
     Object.assign(inform, data);
     
     // 发送请求, 用于阅读通知

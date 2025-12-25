@@ -34,7 +34,7 @@ const onDeleteInform = async() => {
     ElMessage.success('通知删除成功！')
     dialogVisible.value = false
   }catch(detail){
-    console.log('i am error!')
+    // console.log('i am error!')
     ElMessage.error(detail)
   }
 }

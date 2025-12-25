@@ -57,7 +57,7 @@ const onSubmitabsent = () => {
           absentform.status,
           absentform.response_content
         );
-        console.log(data);
+        // console.log(data);
         // splice 删除、data替换
         absents.value.splice(handleIndex, 1, data);
         dialgovisible.value = false;
