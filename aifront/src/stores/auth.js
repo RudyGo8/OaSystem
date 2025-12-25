@@ -4,6 +4,14 @@ import { defineStore } from 'pinia'
 const USER_KEY = "AI_USER_KEY"
 const TOKEN_KEY = "AI_TOKEN_KEY"
 
+export const PermissionChoices = {
+  //  All:所有权限;Staff：普通员工权限;Boarder：董事会权限;leader:部门领导权限，
+  All: 0b111,
+  Staff: 0b000,
+  Boarder: 0b001,
+  Leader: 0b010,
+};
+
 export const useAuthStore = defineStore('auth', () => {
   let _user = ref({})
   let _token = ref("")
@@ -57,7 +65,47 @@ export const useAuthStore = defineStore('auth', () => {
     }
     return false;
   })
-  
 
-  return { setUserToken, clearUserToken, user, token, is_logined, }
+  let own_permissions = computed(()=> {
+    //0b000
+    let _permission = PermissionChoices.Staff;
+    if(is_logined.value){
+      if(user.value?.department.name=="董事会"){
+        // 0b000 | 0b001 = 0b001
+        _permission |= PermissionChoices.Boarder;
+      }
+      if(user.value?.department.leader.id==user.value.uid){
+        // 0b000 | 0b010 = 0b010
+        _permission |= PermissionChoices.Leader;
+      }
+    }
+    return _permission;
+  });
+  
+  function has_permission(permissions, opt="|"){
+    // opt可选值： | :或运算   & :且运算
+    // own_permissions:0b001
+    // permissions:[0b000,0b001]
+    // 将权限做并集，如果相等，就是拥有权限
+    if (!permissions || !Array.isArray(permissions)) {
+      return false;
+    }
+    let results = permissions.map((permission) => (permission & own_permissions.value) == permission);
+    if (opt == "|"){
+      if (results.indexOf(true) >= 0){
+        return true;
+      }else{
+        return false;
+      }
+    }else{
+      if (results.indexOf(false) >= 0){
+        return false;
+      }else{
+        return true;
+      }
+    }
+  }
+    
+
+  return { setUserToken, clearUserToken, user, token, is_logined, has_permission}
 })

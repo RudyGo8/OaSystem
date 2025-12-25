@@ -39,7 +39,7 @@ const onSubmit = async () => {
       let token = data.token;
       let user = data.user;
       authStore.setUserToken(user, token);
-      router.push({name: 'frame'})
+      router.push({name: 'home'})
       // console.log(token)
       // console.log(user)
   }catch(detail){

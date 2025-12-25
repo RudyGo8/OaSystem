@@ -1,14 +1,17 @@
 <script setup name="frame">
-import { ref, computed, reactive } from "vue";
+import { ref, computed, reactive, onMounted } from "vue";
 import { Expand, Fold } from "@element-plus/icons-vue";
 import { useAuthStore } from "@/stores/auth";
 import router from "@/router";
 import authHttp from "@/api/authHttp";
 import { ElMessage } from "element-plus";
+import routes from "@/router/frame";
+import { PermissionChoices } from "@/stores/auth";
 
 const authStore = useAuthStore();
 // console.log("user:", authStore.user);
 
+let defaultActive = ref("home");
 let isCollapse = ref(false);
 let dialogVisible = ref(false);
 let formTag = ref();
@@ -51,21 +54,14 @@ const onExit = () => {
 };
 
 const onControlResetlPwdDialg = () => {
-  (resetPwdForm.oldpwd = ""),
-    (resetPwdForm.pwd1 = ""),
-    (resetPwdForm.pwd2 = ""),
-    (dialogVisible.value = true);
+  (resetPwdForm.oldpwd = ""), (resetPwdForm.pwd1 = ""), (resetPwdForm.pwd2 = ""), (dialogVisible.value = true);
 };
 
 const onSubmit = () => {
   formTag.value.validate(async (valid, fields) => {
     if (valid) {
       try {
-        await authHttp.resetPwd(
-          resetPwdForm.oldpwd,
-          resetPwdForm.pwd1,
-          resetPwdForm.pwd2
-        );
+        await authHttp.resetPwd(resetPwdForm.oldpwd, resetPwdForm.pwd1, resetPwdForm.pwd2);
         ElMessage.success("修改密码成功！");
         dialogVisible.value = false;
       } catch (detail) {
@@ -76,100 +72,54 @@ const onSubmit = () => {
     }
   });
 };
+
+onMounted(() => {
+  defaultActive.value = router.currentRoute.value.name;
+});
 </script>
 
 <template>
   <el-container class="container">
     <el-aside class="aside" :width="asidewidth">
-      <router-link to="/" class="brand"
-        ><strong>OA</strong><span v-show="!isCollapse">系统</span></router-link
-      >
-      <el-menu
-        :router='true'
-        active-text-color="#ffd04b"
-        background-color="#545c64"
-        class="el-menu-vertical-demo"
-        default-active="2"
-        text-color="#fff"
-        :collapse="isCollapse"
-        :collapse-transition="false"
-        
-      >
-        <el-menu-item index="1" :route="{ name: 'home' }">
-          <el-icon><HomeFilled /></el-icon>
-          <span>首页</span>
-        </el-menu-item>
-        <el-sub-menu index="2">
-          <template #title>
-            <el-icon><User /></el-icon>
-            <span>考勤管理</span>
+      <router-link to="/" class="brand"><strong>智能OA</strong><span v-show="!isCollapse">助手</span></router-link>
+      <el-menu :router="true" active-text-color="#ffd04b" background-color="#545c64" class="el-menu-vertical-demo" :default-active="defaultActive" text-color="#fff" :collapse="isCollapse" :collapse-transition="false">
+        <template v-for="route in routes[0].children">
+          <template v-if="authStore.has_permission(route.meta.permissions, route.meta.opt)">
+            <el-menu-item v-if="!route.children" :index="route.name" :route="{ name: route.name }">
+              <el-icon>
+                <component :is="route.meta.icon" />
+              </el-icon>
+              <span>{{ route.meta.text }}</span>
+            </el-menu-item>
+            <el-sub-menu v-else index="route.name">
+              <template #title>
+                <el-icon> <component :is="route.meta.icon" /></el-icon>
+                <span>{{ route.meta.text }}</span>
+              </template>
+              <template v-for="child in route.children">
+                <template v-if="authStore.has_permission(child.meta.permissions, child.meta.opt)">
+                  <el-menu-item v-if="!child.meta.hidden" :index="child.name" :route="{ name: child.name }">
+                    <el-icon> <component :is="child.meta.icon" /></el-icon>
+                    <span>{{ child.meta.text }}</span>
+                  </el-menu-item>
+                </template>
+              </template>
+            </el-sub-menu>
           </template>
-          <el-menu-item index="2-1" :route="{name:'myabsent'}">
-            <el-icon><UserFilled /></el-icon>
-            <span >个人考勤</span>
-          </el-menu-item>
-          <el-menu-item index="2-2" :route="{name:'subabsent'}">
-            <el-icon><User /></el-icon>
-            <span>下属考勤</span>
-          </el-menu-item>
-        </el-sub-menu>
-
-        <el-sub-menu index="3">
-          <template #title>
-            <el-icon><Bell /></el-icon>
-            <span>通知管理</span>
-          </template>
-          <el-menu-item index="3-1" :route="{name:'inform_publish'}">
-            <el-icon><Message /></el-icon>
-            <span>发布通知</span>
-          </el-menu-item>
-          <el-menu-item index="3-2" :route="{name:'inform_list'}">
-            <el-icon><DocumentCopy /></el-icon>
-            <span>通知列表</span>
-          </el-menu-item>
-        </el-sub-menu>
-
-        <el-sub-menu index="4">
-          <template #title>
-            <el-icon><Avatar /></el-icon>
-            <span>员工管理</span>
-          </template>
-          <el-menu-item index="4-1" :route="{name:'staff_add'}">
-            <el-icon><CirclePlus /></el-icon>
-            <span>新增员工</span>
-          </el-menu-item>
-          <el-menu-item index="4-2" :route="{name:'staff_list'}">
-            <el-icon><List /></el-icon>
-            <span>员工列表</span>
-          </el-menu-item>
-        </el-sub-menu>
+        </template>
       </el-menu>
     </el-aside>
     <el-container>
       <el-header class="header">
         <div class="left-header">
-          <el-button
-            v-show="isCollapse"
-            :icon="Expand"
-            circle
-            @click="onCollapseaside"
-          />
-          <el-button
-            v-show="!isCollapse"
-            :icon="Fold"
-            circle
-            @click="onCollapseaside"
-          />
+          <el-button v-show="isCollapse" :icon="Expand" circle @click="onCollapseaside" />
+          <el-button v-show="!isCollapse" :icon="Fold" circle @click="onCollapseaside" />
         </div>
 
         <el-dropdown>
           <span class="el-dropdown-link">
             <!-- [{{ authStore.user.department.name }}]{{ authStore.user.realname }} -->
-            <template v-if="authStore.user.department">
-              [{{ authStore.user.department.name }}]{{
-                authStore.user.realname
-              }}
-            </template>
+            <template v-if="authStore.user.department"> [{{ authStore.user.department.name }}]{{ authStore.user.realname }} </template>
             <template v-else>
               {{ authStore.user.realname }}
             </template>
@@ -179,12 +129,8 @@ const onSubmit = () => {
           </span>
           <template #dropdown>
             <el-dropdown-menu>
-              <el-dropdown-item @click="onControlResetlPwdDialg"
-                >修改密码</el-dropdown-item
-              >
-              <el-dropdown-item divided @click="onExit"
-                >退出登录</el-dropdown-item
-              >
+              <el-dropdown-item @click="onControlResetlPwdDialg">修改密码</el-dropdown-item>
+              <el-dropdown-item divided @click="onExit">退出登录</el-dropdown-item>
             </el-dropdown-menu>
           </template>
         </el-dropdown>
@@ -195,25 +141,13 @@ const onSubmit = () => {
   <el-dialog v-model="dialogVisible" title="修改密码" width="500">
     <el-form :model="resetPwdForm" :rules="rules" ref="formTag">
       <el-form-item label="旧密码" :label-width="formLabelWidth" prop="oldpwd">
-        <el-input
-          v-model="resetPwdForm.oldpwd"
-          autocomplete="off"
-          type="password"
-        ></el-input>
+        <el-input v-model="resetPwdForm.oldpwd" autocomplete="off" type="password"></el-input>
       </el-form-item>
       <el-form-item label="新密码" :label-width="formLabelWidth" prop="pwd1">
-        <el-input
-          v-model="resetPwdForm.pwd1"
-          autocomplete="off"
-          type="password"
-        ></el-input>
+        <el-input v-model="resetPwdForm.pwd1" autocomplete="off" type="password"></el-input>
       </el-form-item>
       <el-form-item label="确认密码" :label-width="formLabelWidth" prop="pwd2">
-        <el-input
-          v-model="resetPwdForm.pwd2"
-          autocomplete="off"
-          type="password"
-        ></el-input>
+        <el-input v-model="resetPwdForm.pwd2" autocomplete="off" type="password"></el-input>
       </el-form-item>
     </el-form>
     <template #footer>
