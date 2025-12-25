@@ -58,7 +58,7 @@ def call_llm(history, user=None, use_rag=True, use_mcp=True):
             print(f"RAG Context found")
     
    # 添加系统提示词
-    system_prompt = """你是一个专业的OA系统AI助手。
+    system_prompt = """你是由Ryder开发的一个专业的OA系统AI助手。
 
 **重要规则：**
 1. 只能使用系统查询结果中的真实数据回答问题
@@ -112,6 +112,9 @@ def query_mcp_data(user_question, user, context_messages=None):
     from apps.ai_auth.models import AIUser, AIDepartment
     from apps.absent.models import Absent
     from apps.inform.models import Inform
+    from apps.worklog.models import WorkLog
+    from apps.schedule.models import Schedule
+    from django.utils import timezone
     
     mcp_servers = MCPServer.objects.filter(user=user, status='active')
     if not mcp_servers.exists():
@@ -128,6 +131,71 @@ def query_mcp_data(user_question, user, context_messages=None):
     result_text = ""
     
     try:
+        # 查询工作日志
+        if any(kw in full_context for kw in ['日志', '工作报告', '日报', '周报']):
+            if '我的' in full_context or '自己' in full_context:
+                # 查询自己的日志
+                logs = WorkLog.objects.filter(author=user).order_by('-log_date')[:5]
+                if logs.exists():
+                    log_list = []
+                    for log in logs:
+                        log_list.append(f"{log.log_date} - {log.get_log_type_display()}：{log.title}")
+                    result_text = f"我的最近工作日志：\n" + "\n".join(log_list)
+                    print(f"[MCP] 查询个人日志，返回{len(logs)}条")
+                    return result_text
+                else:
+                    return "您还没有创建工作日志"
+            else:
+                # 查询所有日志
+                today = timezone.now()
+                week_ago = today - timezone.timedelta(days=7)
+                logs = WorkLog.objects.filter(log_date__gte=week_ago.date()).order_by('-log_date')[:10]
+                if logs.exists():
+                    log_list = []
+                    for log in logs:
+                        log_list.append(f"{log.author.realname} - {log.log_date} - {log.title}")
+                    result_text = f"最近一周的工作日志：\n" + "\n".join(log_list)
+                    print(f"[MCP] 查询团队日志，返回{len(logs)}条")
+                    return result_text
+        
+        # 查询日程安排
+        if any(kw in full_context for kw in ['日程', '待办', '任务', '安排']):
+            if '今日' in full_context or '今天' in full_context:
+                # 今日日程
+                today = timezone.now().date()
+                schedules = Schedule.objects.filter(
+                    user=user,
+                    start_time__date=today,
+                    status=1  # 待办
+                ).order_by('start_time')
+                if schedules.exists():
+                    schedule_list = []
+                    for sch in schedules:
+                        priority_text = sch.get_priority_display()
+                        schedule_list.append(f"{sch.start_time.strftime('%H:%M')} - [{priority_text}] {sch.title}")
+                    result_text = f"今日待办事项：\n" + "\n".join(schedule_list)
+                    print(f"[MCP] 查询今日日程，返回{len(schedules)}条")
+                    return result_text
+                else:
+                    return "今天暂无待办事项"
+            else:
+                # 查询所有待办
+                schedules = Schedule.objects.filter(
+                    user=user,
+                    status=1  # 待办
+                ).order_by('start_time')[:10]
+                if schedules.exists():
+                    schedule_list = []
+                    for sch in schedules:
+                        date_str = sch.start_time.strftime('%m-%d %H:%M')
+                        priority_text = sch.get_priority_display()
+                        schedule_list.append(f"{date_str} - [{priority_text}] {sch.title}")
+                    result_text = f"我的待办事项（共{len(schedules)}条）：\n" + "\n".join(schedule_list)
+                    print(f"[MCP] 查询待办事项，返回{len(schedules)}条")
+                    return result_text
+                else:
+                    return "您暂无待办事项"
+        
         # 查询部门信息（优先级最高）
         departments = AIDepartment.objects.all()
         for dept in departments:

@@ -14,6 +14,10 @@ import llm_chat from "@/views/llm/index.vue";
 import llm_knowledge from "@/views/llm/knowledge.vue";
 import mcp from "@/views/mcp/index.vue";
 import mcp_server from "@/views/mcp/server.vue";
+import worklog from "@/views/worklog/index.vue";
+import mylog from "@/views/worklog/mylog.vue";
+import schedule from "@/views/schedule/index.vue";
+import schedule_list from "@/views/schedule/list.vue";
 import { PermissionChoices } from "@/stores/auth";
 
 const routes = [
@@ -145,6 +149,54 @@ const routes = [
         ],
       },
       {
+        path: "/worklog",
+        name: "worklog",
+        component: worklog,
+        meta: {
+          icon: "Notebook",
+          text: "工作日志",
+          permissions: [PermissionChoices.Staff],
+          opt: "|",
+        },
+        children: [
+          {
+            path: "mylog",
+            name: "mylog",
+            component: mylog,
+            meta: {
+              icon: "EditPen",
+              text: "我的日志",
+              permissions: [PermissionChoices.Staff],
+              opt: "|",
+            },
+          },
+        ],
+      },
+      {
+        path: "/schedule",
+        name: "schedule",
+        component: schedule,
+        meta: {
+          icon: "Calendar",
+          text: "日程管理",
+          permissions: [PermissionChoices.Staff],
+          opt: "|",
+        },
+        children: [
+          {
+            path: "list",
+            name: "schedule_list",
+            component: schedule_list,
+            meta: {
+              icon: "Tickets",
+              text: "我的日程",
+              permissions: [PermissionChoices.Staff],
+              opt: "|",
+            },
+          },
+        ],
+      },
+      {
         path: "/llm_chat",
         name: "llm_chat",
         component: llm_chat,
@@ -188,7 +240,8 @@ const routes = [
             },
           },
         ],
-      }
+      },
+ 
 
     ],
   },

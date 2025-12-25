@@ -36,7 +36,8 @@ class Http {
         console.log(err)
         
         if(err.response && err.response.data){
-          let detail = err.response.data.detail;
+          // 尝试获取详细错误信息
+          let detail = err.response.data.detail || JSON.stringify(err.response.data);
           reject(detail);
         }else{
           reject(err.message);

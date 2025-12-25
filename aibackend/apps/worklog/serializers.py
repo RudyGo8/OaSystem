@@ -11,4 +11,4 @@ class WorkLogSerializer(serializers.ModelSerializer):
         model = WorkLog
         fields = ['id', 'author', 'author_name', 'department_name', 'log_type', 'log_type_display', 
                   'title', 'content', 'summary', 'plan', 'log_date', 'created_at', 'updated_at']
-        read_only_fields = ['id', 'created_at', 'updated_at']
+        read_only_fields = ['id', 'author', 'created_at', 'updated_at']

@@ -45,6 +45,8 @@ INSTALLED_APPS = [
     'apps.home',
     'apps.llm_chat',
     'apps.mcp',
+    'apps.worklog',
+    'apps.schedule',
 ]
 
 MIDDLEWARE = [
