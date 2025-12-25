@@ -29,3 +29,7 @@ export default {
   stringFromDate:stringFromDate,
   stringFromDateTime
 }
+
+// 导出命名函数
+ export const formatDateTime = stringFromDateTime
+ export const formatDate = stringFromDate

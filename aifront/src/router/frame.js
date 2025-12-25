@@ -147,7 +147,7 @@ const routes = [
         name: "llm_chat",
         component: llm_chat,
         meta: {
-          icon: "Avatar",
+          icon: "Service",
           text: "LLM助手",
           permissions: [PermissionChoices.Staff],
               opt: "|",
@@ -158,7 +158,8 @@ const routes = [
         name: "llm_knowledge",
         component: llm_knowledge,
         meta: {
-          hidden: true,  // 不在菜单中显示
+          icon: "FolderAdd",
+          text: "知识库",
           permissions: [PermissionChoices.Staff],
         },
       }
