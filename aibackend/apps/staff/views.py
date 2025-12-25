@@ -1,13 +1,14 @@
 import json
 from datetime import datetime
 import pandas as pd
+from django.db import transaction
 from django.http.response import HttpResponse
 
 from django.contrib.auth import get_user_model
 from django.shortcuts import render
 from django.urls import reverse
 from rest_framework import status, generics
-from rest_framework.status import HTTP_400_BAD_REQUEST, HTTP_403_FORBIDDEN
+from rest_framework.status import HTTP_400_BAD_REQUEST, HTTP_403_FORBIDDEN, HTTP_200_OK
 
 from utils import aeser
 
@@ -19,7 +20,7 @@ from rest_framework.views import APIView
 from AI_Demo1 import settings
 from apps.ai_auth.models import AIDepartment, UserStatusChoices
 from apps.ai_auth.serializers import UserSerializer, DepartmentSerializer
-from .serializers import AddStaffSerializer, ActiveStaffSerializer
+from .serializers import AddStaffSerializer, ActiveStaffSerializer, StaffUploadSerializer
 from apps.ai_auth.models import AIUser
 from django.core.mail import send_mail
 
@@ -36,6 +37,27 @@ from rest_framework import mixins
 AIUser = get_user_model()
 
 aes = aeser.AESCipher(settings.SECRET_KEY)
+
+
+def send_active_email(request, email):
+    # 加密
+    token = aes.encrypt(email)
+    # 将视图反转成为链接 /staff/active?token=xxx
+    active_path = reverse('staff:staff_active') + '?' + parse.urlencode({'token': token})
+    # http://127.0.0.1:8000/staff/active?token=xxx
+    active_url = request.build_absolute_uri(active_path)
+
+    # 发送一个链接，让用户点击这个连接后，跳转到激活的页面，才能激活
+    # 为了区分用户，在发送链接邮件中，该链接中应该要包含这个用户的邮箱
+    # 针对邮箱要进行加密：AES算法
+    # message = f"请点击以下链接激活账号：{active_url}"
+    message = f"请点击以下链接激活账号：{active_url}"
+    subject = '【智能OA助手】账户激活'
+    '''同步执行'''
+    # send_mail(f'【智能OA助手】账户激活', recipient_list=[email], message=message,
+    #           from_email=settings.DEFAULT_FROM_EMAIL)
+
+    send_mail_task.delay(email, subject, message)
 
 
 class DepartmentListView(ListAPIView):
@@ -146,30 +168,10 @@ class StaffViewSet(
             department = request.user.department
             user.department = department
             user.save()
-            self.send_active_email(email)
+            send_active_email(request, email)
             return Response()
         else:
             return Response(data={'detail': list(serializer.errors.values())[0][0]}, status=status.HTTP_400_BAD_REQUEST)
-
-    def send_active_email(self, email):
-        # 加密
-        token = aes.encrypt(email)
-        # 将视图反转成为链接 /staff/active?token=xxx
-        active_path = reverse('staff:staff_active') + '?' + parse.urlencode({'token': token})
-        # http://127.0.0.1:8000/staff/active?token=xxx
-        active_url = self.request.build_absolute_uri(active_path)
-
-        # 发送一个链接，让用户点击这个连接后，跳转到激活的页面，才能激活
-        # 为了区分用户，在发送链接邮件中，该链接中应该要包含这个用户的邮箱
-        # 针对邮箱要进行加密：AES算法
-        # message = f"请点击以下链接激活账号：{active_url}"
-        message = f"请点击以下链接激活账号：{active_url}"
-        subject = '【智能OA助手】账户激活'
-        '''同步执行'''
-        # send_mail(f'【智能OA助手】账户激活', recipient_list=[email], message=message,
-        #           from_email=settings.DEFAULT_FROM_EMAIL)
-
-        send_mail_task.delay(email, subject, message)
 
 
 class StaffDownloadView(APIView):
@@ -215,7 +217,60 @@ class StaffDownloadView(APIView):
         except Exception as e:
             return Response({'detail': str(e)}, status=HTTP_400_BAD_REQUEST)
 
+
 class TestCeleryView(APIView):
     def get(self, request):
         debug_task.delay()
         return Response({"detail": "发送成功！"})
+
+
+class StaffUploadView(APIView):
+    def post(self, request):
+        serializer = StaffUploadSerializer(data=request.data)
+        if serializer.is_valid():
+            file = serializer.validated_data['file']
+            current_user = request.user
+            if current_user.department.name != '董事会' or current_user.department.leader_id != current_user.uid:
+                return Response({"detail": "您没有权限访问！"}, status=HTTP_403_FORBIDDEN)
+
+            staff_df = pd.read_excel(file)
+            users = []
+            for index, row in staff_df.iterrows():
+                # print(index,row)
+                # 获取部门
+                if current_user.department.name != "董事会":
+                    department = current_user.department
+                else:
+                    try:
+                        department = AIDepartment.objects.filter(name=row['部门']).first()
+                        if not department:
+                            return Response({"detail": f"{row['部门']}不存在！"}, status=HTTP_400_BAD_REQUEST)
+                    except Exception:
+                        return Response({"detail": "部门列不存在"}, status=HTTP_400_BAD_REQUEST)
+            try:
+                email = row['邮箱']
+                realname = row['姓名']
+                password = "111111"
+                user = AIUser(email=email, realname=realname, department=department, status=UserStatusChoices.UNACTIVE)
+                user.set_password(password)
+                users.append(user)
+            except Exception:
+                return Response({"detail": "请检查文件中邮件、姓名、部门名称！"}, status=HTTP_400_BAD_REQUEST)
+
+            try:
+                # 原子操作（事务），要么批量成功，要么批量失败
+                with transaction.atomic():
+                    # 统一把数据添加到数据库中
+                    AIUser.objects.bulk_create(users)
+            except Exception:
+                return Response({"detail": "员工数据添加错误！"}, status=HTTP_400_BAD_REQUEST)
+
+            # 异步给每个新增的员工发送邮件
+            for user in users:
+                send_active_email(request, user.email)
+            return Response({"message": "文件上传成功"}, status=HTTP_200_OK)
+
+
+        else:
+            detail = list(serializer.errors.values())[0][0]
+            return Response({'detail': detail}, status=HTTP_400_BAD_REQUEST)

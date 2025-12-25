@@ -6,7 +6,9 @@ import Pagination from "@/components/Pagination.vue";
 import staffHttp from "@/api/staffHttp";
 import { ElMessage } from "element-plus";
 import Dialog from "@/components/Dialog.vue";
+import { useAuthStore } from "@/stores/auth";
 
+const authStore = useAuthStore();
 let tableRef = ref();
 let filterForm = reactive({
   department_id: null,
@@ -25,7 +27,7 @@ let pagination = reactive({
   total: 0,
 });
 
-let page_size = ref(2);
+let page_size = ref(10);
 let handleIndex = 0;
 
 async function fetchStaffList(page, page_size) {
@@ -124,7 +126,17 @@ const onDownload = async () => {
 
 };
 
-const onUploadSuccess = () => {};
+const onUploadSuccess = () => {
+  ElMessage.success(
+    "员工上传成功！各部门领导添加的员工，部门已改为该领导下的部门名称"
+  );
+  fetchStaffList(1, page_size.value);
+};
+const onUploadFail = (error) => {
+  const detail = JSON.parse(error.message).detail
+  ElMessage.error(detail);
+}
+const BASE_URL = import.meta.env.VITE_BASE_URL;
 </script>
 
 <template>
@@ -164,7 +176,7 @@ const onUploadSuccess = () => {};
         </el-form-item>
 
         <el-form-item>
-          <el-upload class="upload-button" action="" :on-success="onUploadSuccess" :show-file-list="false" :auto-upload="true" accept=".xlsx, .xls">
+          <el-upload class="upload-button" :action="BASE_URL+'/staff/upload'" :headers="{Authorization: 'JWT '+ authStore.token}" :on-success="onUploadSuccess" :on-error="onUploadFail" :show-file-list="false" :auto-upload="true" accept=".xlsx, .xls">
             <el-button type="danger" icon="Upload">上传</el-button>
           </el-upload>
         </el-form-item>
