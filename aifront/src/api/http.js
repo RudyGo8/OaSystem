@@ -70,6 +70,21 @@ class Http {
     })
   }
 
+  downloadFile(path, params) {
+    return new Promise(async (resolve, reject) => {
+      try {
+        let result = await this.instance.get(path, {
+          params,
+          responseType: "blob",
+        });
+        resolve(result.data);
+      } catch (err) {
+        let detail = err.response.data.detail;
+        reject(detail);
+      }
+    });
+  }
+
   
 
 

@@ -29,11 +29,17 @@ const updateStaffStatus = (staff_id, status) => {
   return http.put(path, { status });
 };
 
+const downloadStaffs = (pks) => {
+  const path = "staff/download";
+  return http.downloadFile(path, { pks: JSON.stringify(pks) });
+};
+
 
 
 export default {
   getAllDeaprtment,
   addStaff,
   getStaffList,
-  updateStaffStatus
+  updateStaffStatus,
+  downloadStaffs,
 }

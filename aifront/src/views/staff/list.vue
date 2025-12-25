@@ -7,6 +7,7 @@ import staffHttp from "@/api/staffHttp";
 import { ElMessage } from "element-plus";
 import Dialog from "@/components/Dialog.vue";
 
+let tableRef = ref();
 let filterForm = reactive({
   department_id: null,
   realname: "",
@@ -84,7 +85,44 @@ const onSubmitEditStaff = async () => {
 const onSearch = () => {
   fetchStaffList(1, page_size.value);
 };
-const onDownload = () => {};
+const onDownload = async () => {
+  // staffHttp.downloadStaffList();
+  let rows = tableRef.value.getSelectionRows();
+  //   console.log(rows);
+  //   console.log(rows.map((row => row.uid)));
+  //   console.log(JSON.stringify(rows.map((row => row.uid))));
+  if (!rows || rows.length == 0) {
+    ElMessage.info("请先选中要导出的员工");
+    return;
+  }
+  try {
+    // let row_uids = []
+    // for(let row of rows){
+    //     row_uids.push(row.uid)
+    // }
+    let response = await staffHttp.downloadStaffs(rows.map((row) => row.uid));
+    // 借助a标签，将response数据放到a标签的href属性上，然后模拟点击行为
+    // 将返回的二进制数据，创建成一个url对象
+    let href = URL.createObjectURL(response)
+    // 创建a标签
+    const a = document.createElement("a")
+    a.href = href
+    // 设置a标签的download属性，在点击的时候，就会执行下载操作
+    a.setAttribute('download', '员工信息.xlsx')
+    // 将a标签添加到网页结构中
+    document.body.appendChild(a)
+    // 模拟点击行为，只要点击了，浏览器就会启动下载操作
+    a.click()
+
+    // 执行下载完成后，a标签就没用了，从网页中移除掉
+    document.body.removeChild(a)
+    // 移除URL数据
+    URL.revokeObjectURL(href)
+  } catch (detail) {
+    ElMessage.error(detail);
+  }
+
+};
 
 const onUploadSuccess = () => {};
 </script>
@@ -133,11 +171,10 @@ const onUploadSuccess = () => {};
       </el-form>
     </el-card>
     <el-card>
-      <el-table :data="staffs" style="width: 100%">
+      <el-table :data="staffs" ref="tableRef" style="width: 100%">
+        <el-table-column type="selection" width="55"></el-table-column>
         <el-table-column label="序号">
-          <template #default="scope">
-            {{ scope.$index + 1 }}
-          </template>
+          <template #default="scope">{{ scope.$index + 1 }}</template>
         </el-table-column>
         <el-table-column prop="realname" label="姓名"></el-table-column>
         <el-table-column prop="email" label="邮箱"></el-table-column>

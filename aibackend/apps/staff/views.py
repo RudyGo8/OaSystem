@@ -1,7 +1,14 @@
+import json
+from datetime import datetime
+import pandas as pd
+from django.http.response import HttpResponse
+
 from django.contrib.auth import get_user_model
 from django.shortcuts import render
 from django.urls import reverse
 from rest_framework import status, generics
+from rest_framework.status import HTTP_400_BAD_REQUEST, HTTP_403_FORBIDDEN
+
 from utils import aeser
 
 # Create your views here.
@@ -98,7 +105,10 @@ class StaffViewSet(
             return AddStaffSerializer
 
     def get_queryset(self):
-        print(self.request.query_params)
+        # print(self.request.query_params)
+        department_id = self.request.query_params.getlist('department_id[]')
+        realname = self.request.query_params.get('realname')
+        date_joined = self.request.query_params.getlist('date_joined[]')
         queryset = self.queryset
         user = self.request.user
         if user.department.name != '董事会':
@@ -106,7 +116,24 @@ class StaffViewSet(
                 print(user.department.leader.uid)
                 raise exceptions.PermissionDenied
             else:
-                queryset = queryset.filter(department_id=user.department.uid)
+                queryset = queryset.filter(department_id__in=department_id)
+        if department_id:
+            queryset = queryset.filter(department_id=user.department.id)
+        if realname:
+            queryset = queryset.filter(realname__icontains=realname)
+        if date_joined:
+            # ['2024-01-01','2024-02-01']
+            try:
+                # 转换日期格式
+                start_date = datetime.strptime(date_joined[0], "%Y-%m-%d")
+                end_date = datetime.strptime(date_joined[1], "%Y-%m-%d")
+                # 包含结束日期的全天时间
+                end_date = end_date.replace(hour=23, minute=59, second=59)
+                queryset = queryset.filter(date_joined__range=(start_date, end_date))
+            except ValueError:
+                raise exceptions.ValidationError(detail={
+                    "date_joined": "日期格式错误，请使用YYYY-MM-DD格式"
+                })
         return queryset.all()
 
     def create(self, request, *args, **kwargs):
@@ -144,6 +171,49 @@ class StaffViewSet(
 
         send_mail_task.delay(email, subject, message)
 
+
+class StaffDownloadView(APIView):
+    def get(self, request):
+        # /staff/download?pks=['id1','id2']
+        # ['id1','id2'] -> json格式的字符串
+        pks = request.query_params.get('pks')
+        try:
+            pks = json.loads(pks)
+        except Exception:
+            return Response({'detail': "员工参数错误"}, status=HTTP_400_BAD_REQUEST)
+
+        try:
+            current_user = request.user
+            queryset = AIUser.objects
+
+            if current_user.department.name != '董事会':
+                if current_user.department.leader != current_user.uid:
+                    return Response({'detail': "只有董事会或领导才拥有权限下载!"}, status=HTTP_403_FORBIDDEN)
+                else:
+                    # 如果是部门的leader，那么就先过滤本部门的员工
+                    queryset = queryset.filter(department_id=current_user.department_id)
+
+            queryset = queryset.filter(pk__in=pks)
+            result = queryset.values("realname", "email", "department__name", "date_joined", "status")
+
+            staff_df = pd.DataFrame(list(result))
+
+            # 状态列转换（关键修改）
+            status_mapping = {1: "正常", 2: "未激活", 3: "已锁定"}
+            staff_df['status'] = staff_df['status'].map(status_mapping)
+
+            staff_df = staff_df.rename(
+                columns={"realname": "姓名", "email": "邮箱", "department__name": "部门", "date_joined": "入职日期",
+                         "status": "状态"})
+            response = HttpResponse(content_type='application/xlsx')
+            response['Content-Disposition'] = 'attachment;filename="员工信息.xlsx'
+
+            # 把staff_df写入到response中
+            with pd.ExcelWriter(response, engine='openpyxl') as writer:
+                staff_df.to_excel(writer, sheet_name='员工信息', index=False)
+            return response
+        except Exception as e:
+            return Response({'detail': str(e)}, status=HTTP_400_BAD_REQUEST)
 
 class TestCeleryView(APIView):
     def get(self, request):

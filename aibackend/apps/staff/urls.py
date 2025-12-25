@@ -15,4 +15,5 @@ urlpatterns = [
     # path('staff', views.StaffView.as_view(), name='staff_view'),
     path('active', views.ActiveStaffView.as_view(), name='staff_active'),
     path('test/celery', views.TestCeleryView.as_view(), name='test_celery'),
+    path('download', views.StaffDownloadView.as_view(), name='download_staff'),
 ] + router.urls

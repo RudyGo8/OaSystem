@@ -136,8 +136,8 @@
       <method v="2" />
     </configuration>
     <list>
-      <item itemvalue="Django 服务器.AI_Demo1" />
       <item itemvalue="Python.initdepartments" />
+      <item itemvalue="Django 服务器.AI_Demo1" />
     </list>
     <recent_temporary>
       <list>
@@ -192,7 +192,7 @@
       <workItem from="1766384821092" duration="12423000" />
       <workItem from="1766457197836" duration="23673000" />
       <workItem from="1766542929983" duration="18797000" />
-      <workItem from="1766578134151" duration="3495000" />
+      <workItem from="1766578134151" duration="8524000" />
     </task>
     <task id="LOCAL-00001" summary="add inform">
       <option name="closed" value="true" />
