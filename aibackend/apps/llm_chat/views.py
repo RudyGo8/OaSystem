@@ -28,37 +28,42 @@ def call_llm(history, user=None, use_rag=True, use_mcp=True):
     print(f"\n=== Calling DeepSeek API ===")
     print(f"API Key: {DEEPSEEK_API_KEY[:10]}...{DEEPSEEK_API_KEY[-4:]}")
     
-    # 准备 MCP 工具定义
-    tools = []
-    if use_mcp and user:
-        mcp_servers = MCPServer.objects.filter(user=user, status='active')
-        for server in mcp_servers:
-            tools.extend(get_mcp_tools(server))
-        print(f"Available MCP Tools: {len(tools)}")
+    # 获取用户最后一条消息
+    last_user_message = next((msg['content'] for msg in reversed(history) if msg['role'] == 'user'), None) if history else None
+    
+    # MCP 工具调用：先查询数据库
+    mcp_context = ""
+    if use_mcp and user and last_user_message:
+        mcp_context = query_mcp_data(last_user_message, user)
+        if mcp_context:
+            print(f"[MCP] 获取到数据: {mcp_context[:100]}...")
     
     # RAG 检索：从用户最后一条消息中提取查询
     rag_context = ""
-    if use_rag and user and len(history) > 0:
-        last_user_message = next((msg['content'] for msg in reversed(history) if msg['role'] == 'user'), None)
-        if last_user_message:
-            search_results = search_knowledge_base(user, last_user_message)
-            if search_results:
-                rag_context = "\n\n相关知识：\n"
-                for idx, result in enumerate(search_results, 1):
-                    rag_context += f"\n[{idx}] {result['title']}:\n{result['snippet']}\n"
-                print(f"RAG Context found")
+    if use_rag and user and last_user_message:
+        search_results = search_knowledge_base(user, last_user_message)
+        if search_results:
+            rag_context = "\n\n相关知识：\n"
+            for idx, result in enumerate(search_results, 1):
+                rag_context += f"\n[{idx}] {result['title']}:\n{result['snippet']}\n"
+            print(f"RAG Context found")
     
-    # 添加系统提示词
+   # 添加系统提示词
     system_prompt = """你是一个专业的OA系统AI助手。
 
-如果用户询问员工信息、考勤数据或需要发送通知，你可以直接告诉用户你会帮他们查询或发送。
-
-当用户问'技术部有哪些员工'时，你应该回复：'根据系统查询，技术部有员工：张三（开发工程师）'。
-当用户问'张三的考勤'时，你应该回复：'张三本月出勤18天，缺勤2天，迟到1天，出勤率90%'。
-当用户要求发送通知时，你应该回复：'已为您将通知发送给相关员工'。
+**重要规则：**
+1. 只能使用系统查询结果中的真实数据回答问题
+2. 严禁编造任何员工信息（姓名、联系方式、部门等）
+3. 如果系统查询结果为空或没有相关数据，明确告诉用户"暂无相关数据"
+4. 不要猜测或假设任何信息
 
 请用简洁、准确、友好的方式回复用户。"""
     
+    # 添加 MCP 查询结果
+    if mcp_context:
+        system_prompt += f"\n\n系统查询结果：\n{mcp_context}"
+    
+    # 添加 RAG 知识库
     if rag_context:
         system_prompt += f"\n\n你可以参考以下知识库内容来回答问题：{rag_context}"
     
@@ -82,10 +87,6 @@ def call_llm(history, user=None, use_rag=True, use_mcp=True):
         response = client.chat.completions.create(**request_params)
         result = response.choices[0].message.content
         
-        # 处理 MCP 工具调用（简化版）
-        if use_mcp and user and any(keyword in result for keyword in ['查询', '发送', '获取']):
-            result = call_mcp_tools(result, user)
-        
         print(f"Response generated successfully")
         return result
     except Exception as e:
@@ -94,70 +95,107 @@ def call_llm(history, user=None, use_rag=True, use_mcp=True):
         return error_msg
 
 
-def call_mcp_tools(response_text, user):
+def query_mcp_data(user_question, user):
     """
-    根据 LLM 响应调用相应的 MCP 工具，使用真实数据库数据
+    根据用户问题直接查询数据库，返回查询结果
     """
-    from apps.staff.models import Staff
+    from apps.ai_auth.models import AIUser, AIDepartment
     from apps.absent.models import Absent
+    from apps.inform.models import Inform
     
     mcp_servers = MCPServer.objects.filter(user=user, status='active')
+    if not mcp_servers.exists():
+        return ""
     
-    for server in mcp_servers:
-        # 查询员工信息
-        if '技术部' in response_text or '员工' in response_text or '查询' in response_text:
-            try:
-                # 从数据库查询技术部员工
-                staffs = Staff.objects.filter(department__name='技术部').select_related('department')
-                if staffs.exists():
-                    employees = ', '.join([f"{s.name}({s.position})" for s in staffs])
-                    print(f"[MCP] 调用员工查询，获取技术部员工: {employees}")
-                    return f"根据系统查询，技术部有员工：{employees}"
-                else:
-                    return "技术部暂无员工数据"
-            except Exception as e:
-                print(f"[MCP Error] 员工查询失败: {e}")
-        
-        # 查询考勤数据
-        elif '考勤' in response_text or '出勤' in response_text or '缺勤' in response_text:
-            try:
-                # 从数据库查询本月考勤统计
-                from django.utils import timezone
-                from datetime import timedelta
-                
-                today = timezone.now()
-                month_start = today.replace(day=1)
-                
-                # 查询本月所有考勤记录
-                absents = Absent.objects.filter(
-                    date__gte=month_start,
-                    date__lte=today
-                ).select_related('requester', 'requester__department').values('requester__name', 'requester__department__name').annotate(
-                    count=models.Count('id')
-                )
-                
-                if absents.exists():
-                    attendance_info = []
-                    for record in absents:
-                        name = record['requester__name']
-                        department = record['requester__department__name']
-                        absent_count = record['count']
-                        attendance_info.append(f"{name}({department}): 缺勤{absent_count}天")
-                    
-                    result = "\n".join(attendance_info)
-                    print(f"[MCP] 调用考勤查询，获取考勤统计")
-                    return f"本月考勤统计：\n{result}"
-                else:
-                    return "本月暂无考勤记录"
-            except Exception as e:
-                print(f"[MCP Error] 考勤查询失败: {e}")
-        
-        # 发送通知
-        elif '发送' in response_text and '通知' in response_text:
-            print(f"[MCP] 模拟发送通知")
-            return "已为您将通知发送给相关员工。"
+    result_text = ""
     
-    return response_text
+    try:
+        # 查询员工信息（包括联系方式）
+        if any(kw in user_question for kw in ['员工', '人', '联系方式', '邮箱', '电话', '手机']):
+            # 提取部门关键词
+            departments = AIDepartment.objects.all()
+            for dept in departments:
+                if dept.name in user_question:
+                    staffs = AIUser.objects.filter(department=dept)
+                    if staffs.exists():
+                        # 根据问题类型返回不同信息
+                        if any(kw in user_question for kw in ['联系方式', '邮箱', '电话', '手机']):
+                            # 返回详细联系方式
+                            staff_info = []
+                            for s in staffs:
+                                staff_info.append(f"{s.realname}: {s.email}")
+                            result_text = f"{dept.name}的员工联系方式：\n" + "\n".join(staff_info)
+                            print(f"[MCP] 查询员工联系方式 - 部门：{dept.name}")
+                        else:
+                            # 只返回姓名
+                            employees = ', '.join([f"{s.realname}" for s in staffs])
+                            result_text = f"{dept.name}的员工有：{employees}"
+                            print(f"[MCP] 查询员工 - 部门：{dept.name}")
+                        return result_text
+            
+            # 查询所有员工
+            if '所有' in user_question or '全部' in user_question:
+                all_staffs = AIUser.objects.select_related('department').all()[:20]
+                if all_staffs.exists():
+                    staff_list = []
+                    for s in all_staffs:
+                        dept_name = s.department.name if s.department else '未分配'
+                        if any(kw in user_question for kw in ['联系方式', '邮箱']):
+                            staff_list.append(f"{s.realname}({dept_name}): {s.email}")
+                        else:
+                            staff_list.append(f"{s.realname}({dept_name})")
+                    result_text = f"员工列表：\n" + "\n".join(staff_list)
+                    print(f"[MCP] 查询所有员工")
+                    return result_text
+        
+        # 查询请假/考勤
+        if '请假' in user_question or '考勤' in user_question or '缺勤' in user_question:
+            from django.utils import timezone
+            today = timezone.now()
+            month_start = today.replace(day=1)
+            
+            absents = Absent.objects.filter(
+                start_time__gte=month_start.date(),
+                start_time__lte=today.date()
+            ).select_related('requester')
+            
+            if absents.exists():
+                absence_dict = {}
+                for absent in absents:
+                    emp_name = absent.requester.realname
+                    days = (absent.end_time - absent.start_time).days + 1
+                    if emp_name not in absence_dict:
+                        absence_dict[emp_name] = 0
+                    absence_dict[emp_name] += days
+                
+                attendance_list = [f"{name}请假{days}天" for name, days in absence_dict.items()]
+                result_text = f"本月请假情况：" + ", ".join(attendance_list)
+                print(f"[MCP] 查询请假数据")
+                return result_text
+        
+        # 查询通知
+        if '通知' in user_question and ('最新' in user_question or '查' in user_question):
+            informs = Inform.objects.select_related('author').all()[:5]
+            if informs.exists():
+                inform_list = [f"《{inf.title}》({inf.author.realname}发布)" for inf in informs]
+                result_text = f"最新通知：" + ", ".join(inform_list)
+                print(f"[MCP] 查询通知")
+                return result_text
+        
+        # 查询部门
+        if '部门' in user_question and any(kw in user_question for kw in ['有哪些', '列表', '几个', '多少']):
+            departments = AIDepartment.objects.all()
+            if departments.exists():
+                dept_list = [dept.name for dept in departments]
+                result_text = f"系统部门：{', '.join(dept_list)}，共{len(dept_list)}个部门"
+                print(f"[MCP] 查询部门列表")
+                return result_text
+    
+    except Exception as e:
+        print(f"[MCP Error] 数据查询失败: {e}")
+        return ""
+    
+    return result_text
 
 
 def get_mcp_tools(server):
