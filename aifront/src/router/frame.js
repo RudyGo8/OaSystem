@@ -80,7 +80,7 @@ const routes = [
           icon: "Bell",
           text: "通知管理",
           permissions: [PermissionChoices.Staff],
-              opt: "|",
+          opt: "|",
         },
         children: [
           {
@@ -94,11 +94,14 @@ const routes = [
               opt: "|",
             },
           },
-          { path: "detail/:pk", name: "inform_detail", component: inform_detail ,
+          {
+            path: "detail/:pk",
+            name: "inform_detail",
+            component: inform_detail,
             meta: {
-              hidden: true
-            }
-        },
+              hidden: true,
+            },
+          },
           {
             path: "list",
             name: "inform_list",
@@ -121,7 +124,7 @@ const routes = [
           icon: "Avatar",
           text: "员工管理",
           permissions: [PermissionChoices.Boarder, PermissionChoices.Leader],
-              opt: "|",
+          opt: "|",
         },
         children: [
           {
@@ -204,7 +207,7 @@ const routes = [
           icon: "Service",
           text: "LLM助手",
           permissions: [PermissionChoices.Staff],
-              opt: "|",
+          opt: "|",
         },
       },
       {
@@ -241,8 +244,6 @@ const routes = [
           },
         ],
       },
- 
-
     ],
   },
 ];
