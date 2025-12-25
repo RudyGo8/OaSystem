@@ -31,12 +31,21 @@ def call_llm(history, user=None, use_rag=True, use_mcp=True):
     # 获取用户最后一条消息
     last_user_message = next((msg['content'] for msg in reversed(history) if msg['role'] == 'user'), None) if history else None
     
+    # 获取上下文：最近几轮对话
+    context_messages = []
+    if history and len(history) >= 2:
+        # 获取最近两轮对话（用户问 + AI答）
+        recent_history = history[-4:] if len(history) >= 4 else history
+        context_messages = [msg['content'] for msg in recent_history if msg['role'] == 'user']
+    
     # MCP 工具调用：先查询数据库
     mcp_context = ""
     if use_mcp and user and last_user_message:
-        mcp_context = query_mcp_data(last_user_message, user)
+        mcp_context = query_mcp_data(last_user_message, user, context_messages)
         if mcp_context:
             print(f"[MCP] 获取到数据: {mcp_context[:100]}...")
+        else:
+            print(f"[MCP] 未查询到数据")
     
     # RAG 检索：从用户最后一条消息中提取查询
     rag_context = ""
@@ -95,9 +104,10 @@ def call_llm(history, user=None, use_rag=True, use_mcp=True):
         return error_msg
 
 
-def query_mcp_data(user_question, user):
+def query_mcp_data(user_question, user, context_messages=None):
     """
     根据用户问题直接查询数据库，返回查询结果
+    支持上下文理解（上几轮对话）
     """
     from apps.ai_auth.models import AIUser, AIDepartment
     from apps.absent.models import Absent
@@ -105,51 +115,72 @@ def query_mcp_data(user_question, user):
     
     mcp_servers = MCPServer.objects.filter(user=user, status='active')
     if not mcp_servers.exists():
+        print(f"[MCP] 未找到活跃的 MCP 服务")
         return ""
+    
+    # 合并上下文消息
+    full_context = user_question
+    if context_messages:
+        full_context = ' '.join(context_messages) + ' ' + user_question
+    
+    print(f"[MCP] 查询上下文: {full_context[:100]}...")
     
     result_text = ""
     
     try:
-        # 查询员工信息（包括联系方式）
-        if any(kw in user_question for kw in ['员工', '人', '联系方式', '邮箱', '电话', '手机']):
-            # 提取部门关键词
-            departments = AIDepartment.objects.all()
-            for dept in departments:
-                if dept.name in user_question:
+        # 查询部门信息（优先级最高）
+        departments = AIDepartment.objects.all()
+        for dept in departments:
+            if dept.name in full_context:
+                # 判断查询类型（使用 full_context）
+                if any(kw in full_context for kw in ['信息', '详细', '介绍', '负责人', '领导', '经理']):
+                    # 查询部门详细信息
+                    dept_info = [f"部门名称：{dept.name}"]
+                    if dept.intro:
+                        dept_info.append(f"部门介绍：{dept.intro}")
+                    if dept.leader:
+                        dept_info.append(f"部门领导：{dept.leader.realname}")
+                    if dept.manager:
+                        dept_info.append(f"部门经理：{dept.manager.realname}")
+                    
+                    result_text = "\n".join(dept_info)
+                    print(f"[MCP] 查询部门详细信息 - {dept.name}")
+                    return result_text
+                
+                # 查询部门员工（包括联系方式）
+                if any(kw in full_context for kw in ['员工', '人', '成员', '联系方式', '邮箱', '电话', '手机']):
                     staffs = AIUser.objects.filter(department=dept)
                     if staffs.exists():
-                        # 根据问题类型返回不同信息
-                        if any(kw in user_question for kw in ['联系方式', '邮箱', '电话', '手机']):
-                            # 返回详细联系方式
+                        # 根据问题类型返回不同信息（使用 full_context）
+                        if any(kw in full_context for kw in ['联系方式', '邮箱', '电话', '手机']):
                             staff_info = []
                             for s in staffs:
-                                staff_info.append(f"{s.realname}: {s.email}")
+                                staff_info.append(f"{s.realname}：{s.email}")
                             result_text = f"{dept.name}的员工联系方式：\n" + "\n".join(staff_info)
-                            print(f"[MCP] 查询员工联系方式 - 部门：{dept.name}")
+                            print(f"[MCP] 查询员工联系方式 - {dept.name}")
                         else:
-                            # 只返回姓名
                             employees = ', '.join([f"{s.realname}" for s in staffs])
                             result_text = f"{dept.name}的员工有：{employees}"
-                            print(f"[MCP] 查询员工 - 部门：{dept.name}")
+                            print(f"[MCP] 查询员工 - {dept.name}")
                         return result_text
-            
-            # 查询所有员工
-            if '所有' in user_question or '全部' in user_question:
-                all_staffs = AIUser.objects.select_related('department').all()[:20]
-                if all_staffs.exists():
-                    staff_list = []
-                    for s in all_staffs:
-                        dept_name = s.department.name if s.department else '未分配'
-                        if any(kw in user_question for kw in ['联系方式', '邮箱']):
-                            staff_list.append(f"{s.realname}({dept_name}): {s.email}")
-                        else:
-                            staff_list.append(f"{s.realname}({dept_name})")
-                    result_text = f"员工列表：\n" + "\n".join(staff_list)
-                    print(f"[MCP] 查询所有员工")
-                    return result_text
+        
+        # 查询所有员工
+        if any(kw in full_context for kw in ['所有员工', '全部员工']):
+            all_staffs = AIUser.objects.select_related('department').all()[:20]
+            if all_staffs.exists():
+                staff_list = []
+                for s in all_staffs:
+                    dept_name = s.department.name if s.department else '未分配'
+                    if any(kw in full_context for kw in ['联系方式', '邮箱']):
+                        staff_list.append(f"{s.realname}({dept_name})：{s.email}")
+                    else:
+                        staff_list.append(f"{s.realname}({dept_name})")
+                result_text = f"员工列表：\n" + "\n".join(staff_list)
+                print(f"[MCP] 查询所有员工")
+                return result_text
         
         # 查询请假/考勤
-        if '请假' in user_question or '考勤' in user_question or '缺勤' in user_question:
+        if any(kw in full_context for kw in ['请假', '考勤', '缺勤']):
             from django.utils import timezone
             today = timezone.now()
             month_start = today.replace(day=1)
@@ -168,33 +199,41 @@ def query_mcp_data(user_question, user):
                         absence_dict[emp_name] = 0
                     absence_dict[emp_name] += days
                 
-                attendance_list = [f"{name}请假{days}天" for name, days in absence_dict.items()]
-                result_text = f"本月请假情况：" + ", ".join(attendance_list)
+                attendance_list = [f"{name}：请假{days}天" for name, days in absence_dict.items()]
+                result_text = f"本月请假情况：\n" + "\n".join(attendance_list)
                 print(f"[MCP] 查询请假数据")
                 return result_text
+            else:
+                print(f"[MCP] 本月无请假记录")
         
-        # 查询通知
-        if '通知' in user_question and ('最新' in user_question or '查' in user_question):
+        # 查询通知（放宽关键词限制，使用 full_context）
+        if '通知' in full_context or '查看' in full_context:
             informs = Inform.objects.select_related('author').all()[:5]
             if informs.exists():
-                inform_list = [f"《{inf.title}》({inf.author.realname}发布)" for inf in informs]
-                result_text = f"最新通知：" + ", ".join(inform_list)
-                print(f"[MCP] 查询通知")
+                inform_list = [f"《{inf.title}》 - {inf.author.realname}发布" for inf in informs]
+                result_text = f"最新通知：\n" + "\n".join(inform_list)
+                print(f"[MCP] 查询通知，返回{len(informs)}条")
                 return result_text
+            else:
+                print(f"[MCP] 数据库中无通知数据")
+                return "系统中暂无通知数据"
         
-        # 查询部门
-        if '部门' in user_question and any(kw in user_question for kw in ['有哪些', '列表', '几个', '多少']):
+        # 查询部门列表
+        if '部门' in full_context and any(kw in full_context for kw in ['有哪些', '列表', '几个', '多少']):
             departments = AIDepartment.objects.all()
             if departments.exists():
                 dept_list = [dept.name for dept in departments]
-                result_text = f"系统部门：{', '.join(dept_list)}，共{len(dept_list)}个部门"
+                result_text = f"系统部门列表：{', '.join(dept_list)}（共{len(dept_list)}个部门）"
                 print(f"[MCP] 查询部门列表")
                 return result_text
     
     except Exception as e:
         print(f"[MCP Error] 数据查询失败: {e}")
+        import traceback
+        traceback.print_exc()
         return ""
     
+    print(f"[MCP] 未匹配到任何查询条件")
     return result_text
 
 
