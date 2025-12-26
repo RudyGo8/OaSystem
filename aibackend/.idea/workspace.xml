@@ -5,6 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="c3a76da4-ca79-4836-8ca5-b6ac745dc6b7" name="更改" comment="finish add staff">
+      <change beforePath="$PROJECT_DIR$/../DEPLOY.md" beforeDir="false" afterPath="$PROJECT_DIR$/../DEPLOY.md" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/AI_Demo1/settings.py" beforeDir="false" afterPath="$PROJECT_DIR$/AI_Demo1/settings.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/AI_Demo1/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/AI_Demo1/urls.py" afterDir="false" />
@@ -26,6 +27,7 @@
       <change beforePath="$PROJECT_DIR$/apps/staff/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/staff/urls.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/apps/staff/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/apps/staff/views.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/celery.log" beforeDir="false" afterPath="$PROJECT_DIR$/celery.log" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/requirement.txt" beforeDir="false" afterPath="$PROJECT_DIR$/requirement.txt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -194,7 +196,7 @@
       <workItem from="1766457197836" duration="23673000" />
       <workItem from="1766542929983" duration="18797000" />
       <workItem from="1766578134151" duration="8524000" />
-      <workItem from="1766628489665" duration="28454000" />
+      <workItem from="1766628489665" duration="31791000" />
     </task>
     <task id="LOCAL-00001" summary="add inform">
       <option name="closed" value="true" />
